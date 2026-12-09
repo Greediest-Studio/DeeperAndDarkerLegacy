@@ -32,7 +32,7 @@ final class ComponentRecipe extends IForgeRegistryEntry.Impl<IRecipe> implements
                 case "addcrystallizedamberitem":matched=(a.getItem()==Content.item("crystallized_amber")||a.getItem()==Content.item("smooth_crystallized_amber"))&&!tag.getCompoundTag("BlockEntityTag").hasKey("content");
                     if(matched){
                         NBTTagCompound block=tag.getCompoundTag("BlockEntityTag"),content=new NBTTagCompound();
-                        net.minecraft.util.ResourceLocation egg=b.getItem() instanceof SpawnEgg?((SpawnEgg)b.getItem()).entityId:b.getItem() instanceof ItemMonsterPlacer?ItemMonsterPlacer.getNamedIdFrom(b):null;
+                        net.minecraft.util.ResourceLocation egg=b.getItem() instanceof ItemMonsterPlacer?ItemMonsterPlacer.getNamedIdFrom(b):null;
                         content.setString("type",egg==null?"deeperdarker:item_stack":"deeperdarker:entity");
                         content.setFloat("rotation",0);
                         if(egg==null){ItemStack contained=b.copy();contained.setCount(1);content.setTag("stack",contained.writeToNBT(new NBTTagCompound()));}

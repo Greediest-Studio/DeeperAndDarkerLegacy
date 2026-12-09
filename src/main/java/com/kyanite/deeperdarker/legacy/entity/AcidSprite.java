@@ -48,7 +48,7 @@ public final class AcidSprite extends DadCreature implements IMerchant {
         if(getAttackTarget() instanceof EntityPlayer&&friendly((EntityPlayer)getAttackTarget()))setAttackTarget(null);
     }
     @Override public boolean processInteract(EntityPlayer player,EnumHand hand){
-        if(isEntityAlive()&&customer==null&&friendly(player)&&!(player.getHeldItem(hand).getItem() instanceof SpawnEgg)){
+        if(isEntityAlive()&&customer==null&&friendly(player)&&player.getHeldItem(hand).getItem()!=Items.SPAWN_EGG){
             if(!world.isRemote){customer=player;player.displayVillagerTradeGui(this);}return true;
         }return super.processInteract(player,hand);
     }

@@ -38,6 +38,7 @@ public final class PortSmoke {
                 report.addProperty("success",true);
                 return;
             }
+            verifySpawnEggs(server.getWorld(0), combined);
             Chunk chunk=world.getChunkProvider().provideChunk(0,0);
             if(!combined){
                 check(SculkHeight.undergroundRoofY()==(SculkHeight.legacyMode()?128:65),"requested absolute roof height");
@@ -65,6 +66,28 @@ public final class PortSmoke {
         finally {
             report.addProperty("assertions",checks);Path output=Paths.get(System.getProperty("dadl.test.output"));Files.createDirectories(output.getParent());
             Files.write(output,new GsonBuilder().setPrettyPrinting().create().toJson(report).getBytes(StandardCharsets.UTF_8));server.initiateShutdown();
+        }
+    }
+
+    private void verifySpawnEggs(WorldServer world, boolean combined) {
+        for (net.minecraftforge.fml.common.registry.EntityEntry entry : net.minecraftforge.fml.common.registry.ForgeRegistries.ENTITIES) {
+            net.minecraft.util.ResourceLocation id = entry.getRegistryName();
+            if (!net.minecraft.entity.EntityLiving.class.isAssignableFrom(entry.getEntityClass())) continue;
+            String namespace = id.getNamespace();
+            if (!namespace.equals("deeperdarker") && !(combined && namespace.equals("sculks_of_arda"))) continue;
+            String mob = id.getPath().equals("sculk_boss_1_t") ? "sculk_golem" : id.getPath();
+            net.minecraft.util.ResourceLocation eggId = new net.minecraft.util.ResourceLocation(namespace, mob + "_spawn_egg");
+            check(!net.minecraftforge.fml.common.registry.ForgeRegistries.ITEMS.containsKey(eggId), "standalone egg removed for " + id);
+            net.minecraft.nbt.NBTTagCompound saved = new net.minecraft.nbt.NBTTagCompound();
+            saved.setString("id", eggId.toString());
+            saved.setByte("Count", (byte) 2);
+            net.minecraft.item.ItemStack egg = new net.minecraft.item.ItemStack(saved);
+            check(egg.getItem() == Items.SPAWN_EGG && egg.getCount() == 2, "legacy egg migrates for " + id);
+            net.minecraft.util.ResourceLocation target = net.minecraft.item.ItemMonsterPlacer.getNamedIdFrom(egg);
+            check(id.equals(target), "spawn egg targets " + id);
+            net.minecraft.entity.Entity spawned = net.minecraft.item.ItemMonsterPlacer.spawnCreature(world, target, 8.5, 80, 8.5);
+            check(spawned != null && spawned.getClass() == entry.getEntityClass(), "vanilla spawn egg places " + id);
+            spawned.setDead();
         }
     }
 }

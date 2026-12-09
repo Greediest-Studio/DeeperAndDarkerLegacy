@@ -117,7 +117,7 @@ public final class OvercastVessel extends GolemBoss {
     private static final class Phase {
         final int type;int ticks,wait;boolean started;final Deque<ItemStack> items=new ArrayDeque<>();
         Phase(int type,int ticks){this.type=type;this.ticks=ticks;}
-        static Phase items(String[] mobs){Phase p=new Phase(2,0);for(String mob:mobs)p.items.add(new ItemStack(Content.item(mob+"_spawn_egg")));return p;}
+        static Phase items(String[] mobs){Phase p=new Phase(2,0);for(String mob:mobs)p.items.add(com.kyanite.deeperdarker.legacy.content.SpawnEgg.create(mob));return p;}
         NBTTagCompound write(){NBTTagCompound n=new NBTTagCompound();n.setInteger("type",type);n.setInteger("ticks",ticks);n.setInteger("wait",wait);n.setBoolean("started",started);NBTTagList l=new NBTTagList();for(ItemStack item:items)l.appendTag(item.writeToNBT(new NBTTagCompound()));n.setTag("items",l);return n;}
         static Phase read(NBTTagCompound n){Phase p=new Phase(n.getInteger("type"),n.getInteger("ticks"));p.wait=n.getInteger("wait");p.started=n.getBoolean("started");NBTTagList l=n.getTagList("items",10);for(int i=0;i<l.tagCount();i++)p.items.add(new ItemStack(l.getCompoundTagAt(i)));return p;}
     }

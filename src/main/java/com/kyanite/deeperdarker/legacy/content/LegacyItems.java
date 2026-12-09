@@ -35,7 +35,6 @@ public final class LegacyItems {
             case "BucketItem":item=new ItemBucket(Content.block("acid")).setContainerItem(Items.BUCKET);break;
             case "SonorousStaffItem":item=new SonorousStaff();break;
             case "PatienceSoulItem":case "FortitudeSoulItem":case "CorruptionSoulItem":case "PuritySoulItem":case "VirtueSoulItem":item=new SoulItem(Content.block(name+"_fire"));break;
-            case "SpawnEggItem":item=new SpawnEgg(d);break;
             case "SwordItem":item=new ItemSword(material);break;
             case "PickaxeItem":item=new Pickaxe(material);break;
             case "ShovelItem":item=new ItemSpade(material);break;

@@ -28,7 +28,6 @@ public final class ClientProxy extends CommonProxy {
             private final DeadMansChest.Storage tile=new DeadMansChest.Storage();
             @Override public void renderByItem(net.minecraft.item.ItemStack stack,float partial){net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher.instance.render(tile,0,0,0,partial);}
         });
-        Content.ITEMS.values().forEach(item->{if(item instanceof SpawnEgg)net.minecraft.client.Minecraft.getMinecraft().getItemColors().registerItemColorHandler((stack,tint)->tint==0?((SpawnEgg)item).primary:((SpawnEgg)item).secondary,item);});
     }
     @SubscribeEvent public static void models(ModelRegistryEvent event){
         Content.ITEMS.forEach((name,item)->ModelLoader.setCustomModelResourceLocation(item,0,new ModelResourceLocation(Content.id(name),"inventory")));

@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.*;
 import net.minecraft.util.math.*;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextComponentKeybind;
 import net.minecraft.world.*;
 import net.minecraftforge.common.*;
 import net.minecraftforge.event.entity.player.PlayerContainerEvent;
@@ -39,16 +40,16 @@ public final class SculkTransmitter extends Item {
         if(player.world.isRemote)return EnumActionResult.SUCCESS;
         if(player.isSneaking()){
             boolean connect=clicked!=null&&allowed(player.world,clicked);
-            if(!linked(stack)&&!connect){message(player,"block.deeperdarker.not_transmittable");return EnumActionResult.FAIL;}
+            if(!linked(stack)&&!connect){message(player,"tile.deeperdarker.not_transmittable.name");return EnumActionResult.FAIL;}
             if(clicked!=null&&!player.canPlayerEdit(clicked,EnumFacing.UP,stack))return EnumActionResult.FAIL;
             NBTTagCompound n=stack.hasTagCompound()?stack.getTagCompound():new NBTTagCompound();stack.setTagCompound(n);
             long now=player.world.getTotalWorldTime();String action=connect?"link":"unlink";
             boolean confirmed=LegacyConfig.transmitterConfirmation==0||!linked(stack)||n.getString("dadl_pending").equals(action)&&n.getLong("dadl_confirm_until")>=now&&(!connect||n.getLong("dadl_pending_pos")==clicked.toLong());
-            if(!confirmed){n.setString("dadl_pending",action);n.setLong("dadl_confirm_until",now+20L*LegacyConfig.transmitterConfirmation);if(connect)n.setLong("dadl_pending_pos",clicked.toLong());message(player,"item.deeperdarker.sculk_transmitter."+action+"_confirm");return EnumActionResult.SUCCESS;}
+            if(!confirmed){n.setString("dadl_pending",action);n.setLong("dadl_confirm_until",now+20L*LegacyConfig.transmitterConfirmation);if(connect)n.setLong("dadl_pending_pos",clicked.toLong());message(player,"item.deeperdarker.sculk_transmitter."+action+"_confirm.name",new TextComponentKeybind("key.use"));return EnumActionResult.SUCCESS;}
             n.removeTag("dadl_pending");n.removeTag("dadl_confirm_until");n.removeTag("dadl_pending_pos");
             if(connect){n.setLong("block_pos",clicked.toLong());n.setInteger("dimension",player.dimension);n.setString("block",player.world.getBlockState(clicked).getBlock().getRegistryName().toString());}
             else{n.removeTag("block_pos");n.removeTag("dimension");n.removeTag("block");}
-            message(player,"block.deeperdarker."+(connect?"linked":"unlinked"));return EnumActionResult.SUCCESS;
+            message(player,connect?"tile.deeperdarker.linked.name":"tile.deeperdarker.unlinked.name");return EnumActionResult.SUCCESS;
         }
         return open(player,stack,hand)?EnumActionResult.SUCCESS:EnumActionResult.FAIL;
     }
@@ -59,7 +60,7 @@ public final class SculkTransmitter extends Item {
         BlockPos pos=BlockPos.fromLong(n.getLong("block_pos"));
         if(pos.getY()<xy177.farmersfuturedelight.core.FFDHeightHooks.minY(target)||pos.getY()>=xy177.farmersfuturedelight.core.FFDHeightHooks.maxYExclusive(target)||!target.getWorldBorder().contains(pos)||!target.isBlockModifiable(player,pos))return false;
         release(player);target.getChunk(pos);
-        if(!allowed(target,pos)||!String.valueOf(target.getBlockState(pos).getBlock().getRegistryName()).equals(n.getString("block"))){message(player,"block.deeperdarker.not_found");return false;}
+        if(!allowed(target,pos)||!String.valueOf(target.getBlockState(pos).getBlock().getRegistryName()).equals(n.getString("block"))){message(player,"tile.deeperdarker.not_found.name");return false;}
         ForgeChunkManager.Ticket ticket=ForgeChunkManager.requestTicket(DeeperDarkerLegacy.INSTANCE,target,ForgeChunkManager.Type.NORMAL);if(ticket==null)return false;
         // Hold only while its GUI is open. Neighbor halves may be in a second chunk.
         for(int x=(pos.getX()-1)>>4;x<=(pos.getX()+1)>>4;x++)for(int z=(pos.getZ()-1)>>4;z<=(pos.getZ()+1)>>4;z++)ForgeChunkManager.forceChunk(ticket,new ChunkPos(x,z));
@@ -79,11 +80,23 @@ public final class SculkTransmitter extends Item {
     private static void release(EntityPlayer player){Session old=SESSIONS.remove(player);if(old!=null)ForgeChunkManager.releaseTicket(old.ticket);}
     @SubscribeEvent public static void closed(PlayerContainerEvent.Close event){release(event.getEntityPlayer());}
     @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event){release(event.player);}
-    private static void message(EntityPlayer player,String key){player.sendStatusMessage(new TextComponentTranslation(key,new TextComponentTranslation("key.use")),true);}
+    private static void message(EntityPlayer player,String key,Object... arguments){
+        player.sendStatusMessage(new TextComponentTranslation(key,arguments),true);
+    }
     @Override @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
     public void addInformation(ItemStack stack,World world,List<String> lines,net.minecraft.client.util.ITooltipFlag flags){
-        if(linked(stack)){NBTTagCompound n=stack.getTagCompound();BlockPos pos=BlockPos.fromLong(n.getLong("block_pos"));lines.add(n.getString("block"));lines.add(pos.getX()+", "+pos.getY()+", "+pos.getZ()+" ("+n.getInteger("dimension")+")");}
-        else lines.add(net.minecraft.client.resources.I18n.format("tooltips.deeperdarker.sculk_transmitter.not_linked"));
+        if(!linked(stack)){
+            lines.add(net.minecraft.client.resources.I18n.format("tooltips.deeperdarker.sculk_transmitter.not_linked"));
+            return;
+        }
+        NBTTagCompound n=stack.getTagCompound();
+        BlockPos pos=BlockPos.fromLong(n.getLong("block_pos"));
+        String id=n.getString("block");
+        Block block=Block.getBlockFromName(id);
+        String name=block==null?id:net.minecraft.client.resources.I18n.format(block.getTranslationKey()+".name");
+        lines.add(net.minecraft.client.resources.I18n.format("tooltips.deeperdarker.sculk_transmitter.linked",name));
+        lines.add(net.minecraft.client.resources.I18n.format("tooltips.deeperdarker.sculk_transmitter.location",pos.getX(),pos.getY(),pos.getZ()));
+        lines.add(net.minecraft.client.resources.I18n.format("tooltips.deeperdarker.sculk_transmitter.location_advanced",n.getInteger("dimension")));
     }
     private static final class Session {
         final Container container;final WorldServer world;final BlockPos pos;final String block;final ForgeChunkManager.Ticket ticket;

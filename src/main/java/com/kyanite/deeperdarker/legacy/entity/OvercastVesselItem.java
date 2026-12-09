@@ -1,7 +1,6 @@
 package com.kyanite.deeperdarker.legacy.entity;
 
 import java.util.UUID;
-import com.kyanite.deeperdarker.legacy.content.Content;
 import net.minecraft.entity.*;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -29,8 +28,9 @@ public final class OvercastVesselItem extends Entity {
         if(boss instanceof OvercastVessel&&!boss.isDead){
             String path=stack().getItem().getRegistryName().getPath();
             if(stack().getItem()==Items.BRICK||path.endsWith("_pottery_sherd"))((OvercastVessel)boss).repair();
-            else if(path.endsWith("_spawn_egg")){
-                String mob=path.substring(0,path.length()-10);Entity spawned=EntityList.createEntityByIDFromName(Content.id(mob),world);
+            else if(stack().getItem()==Items.SPAWN_EGG){
+                ResourceLocation mob=net.minecraft.item.ItemMonsterPlacer.getNamedIdFrom(stack());
+                Entity spawned=mob==null?null:EntityList.createEntityByIDFromName(mob,world);
                 if(spawned instanceof EntityLiving){spawned.setLocationAndAngles(posX,posY,posZ,rand.nextFloat()*360,0);((EntityLiving)spawned).onInitialSpawn(world.getDifficultyForLocation(getPosition()),null);((EntityLiving)spawned).setAttackTarget(((OvercastVessel)boss).getAttackTarget());world.spawnEntity(spawned);}
             }
         }

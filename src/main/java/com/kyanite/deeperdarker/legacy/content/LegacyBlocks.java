@@ -8,6 +8,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.*;
 import net.minecraft.block.state.*;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -91,6 +92,11 @@ public final class LegacyBlocks {
         @Override public boolean canSustainLeaves(IBlockState state,IBlockAccess world,BlockPos pos){return true;}
     }
     public static class Leaves extends BlockLeaves {
+        @Override public boolean canCreatureSpawn(IBlockState state, IBlockAccess world, BlockPos pos,
+                                                   EntityLiving.SpawnPlacementType type) {
+            return false;
+        }
+
         public static final int MAX_DISTANCE = 7;
         public static final PropertyInteger DISTANCE = PropertyInteger.create("distance", 1, MAX_DISTANCE);
         public static final PropertyBool PERSISTENT = PropertyBool.create("persistent");

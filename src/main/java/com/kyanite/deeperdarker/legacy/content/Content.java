@@ -71,12 +71,27 @@ public final class Content {
             registerItem(event,entry.getKey(),item);
         }
         for(JsonElement e:SourceData.CONTENT.getAsJsonArray("items")) {
-            JsonObject d=e.getAsJsonObject();registerItem(event,d.get("id").getAsString(),LegacyItems.create(d));
+            JsonObject d=e.getAsJsonObject();
+            String name=d.get("id").getAsString();
+            if ("SpawnEggItem".equals(d.get("base").getAsString())) {
+                SpawnEgg.register(name.substring(0,name.length()-"_spawn_egg".length()),d);
+            } else registerItem(event,name,LegacyItems.create(d));
         }
+        SpawnEgg.register("blooming_golem", 0x164842, 0xE597C8);
+        SpawnEgg.register("floater", 0x233243, 0x4EACBB);
+        SpawnEgg.register("overcast_vessel", 0x3E3C49, 0xC0A572);
+        SpawnEgg.register("overcaster", 0x313A55, 0x76A3C4);
+        SpawnEgg.register("overseer", 0x172B3C, 0xA882DC);
+        SpawnEgg.register("sculk_millipede", 0x163B43, 0x40C3AE);
+        LegacyOreDictionary.register();
     }
     private static void registerItem(RegistryEvent.Register<Item> event,String name,Item item) {
         item.setRegistryName(id(name));item.setTranslationKey("deeperdarker."+name);item.setCreativeTab(TAB);
         event.getRegistry().register(item);ITEMS.put(name,item);
+    }
+    @SubscribeEvent public static void missingItems(RegistryEvent.MissingMappings<Item> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Item> mapping : event.getMappings())
+            if (SpawnEgg.legacyTarget(mapping.key.toString()) != null) mapping.remap(net.minecraft.init.Items.SPAWN_EGG);
     }
     @SubscribeEvent public static void sounds(RegistryEvent.Register<SoundEvent> event) {
         try(java.io.InputStream in=Content.class.getResourceAsStream("/assets/deeperdarker/sounds.json")) {

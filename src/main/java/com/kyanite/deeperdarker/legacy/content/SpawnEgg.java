@@ -1,31 +1,58 @@
 package com.kyanite.deeperdarker.legacy.content;
 
 import com.google.gson.JsonObject;
-import java.util.regex.*;
-import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemMonsterPlacer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.*;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.common.registry.EntityRegistry;
 
-public final class SpawnEgg extends ItemMonsterPlacer {
-    public final ResourceLocation entityId;
-    public final int primary,secondary;
-    SpawnEgg(JsonObject definition){
-        entityId=Content.id(definition.get("id").getAsString().replace("_spawn_egg",""));
-        Matcher colors=Pattern.compile("0x([0-9a-fA-F]+)").matcher(definition.get("source").getAsString());
-        if(!colors.find())throw new IllegalStateException("Missing egg color "+entityId);primary=Integer.parseInt(colors.group(1),16);
-        if(!colors.find())throw new IllegalStateException("Missing egg color "+entityId);secondary=Integer.parseInt(colors.group(1),16);
+public final class SpawnEgg {
+    private static final Pattern COLOR = Pattern.compile("0x([0-9a-fA-F]+)");
+    private static final Map<String, ResourceLocation> LEGACY_TARGETS = new HashMap<>();
+
+    private SpawnEgg() { }
+
+    static void register(String name, JsonObject definition) {
+        Matcher colors = COLOR.matcher(definition.get("source").getAsString());
+        if (!colors.find()) throw new IllegalStateException("Missing primary egg color for " + name);
+        int primary = Integer.parseInt(colors.group(1), 16);
+        if (!colors.find()) throw new IllegalStateException("Missing secondary egg color for " + name);
+        register(name, primary, Integer.parseInt(colors.group(1), 16));
     }
-    private ItemStack tag(ItemStack stack){
-        NBTTagCompound root=stack.hasTagCompound()?stack.getTagCompound():new NBTTagCompound();
-        NBTTagCompound entity=root.getCompoundTag("EntityTag");entity.setString("id",entityId.toString());root.setTag("EntityTag",entity);stack.setTagCompound(root);return stack;
+
+    static void register(String name, int primary, int secondary) {
+        ResourceLocation id = Content.id(name);
+        EntityRegistry.registerEgg(id, primary, secondary);
+        LEGACY_TARGETS.put(Content.id(name + "_spawn_egg").toString(), id);
     }
-    @Override public ItemStack getDefaultInstance(){return tag(new ItemStack(this));}
-    @Override public void getSubItems(CreativeTabs tab,NonNullList<ItemStack> items){if(isInCreativeTab(tab))items.add(getDefaultInstance());}
-    @Override public String getItemStackDisplayName(ItemStack stack){return net.minecraft.util.text.translation.I18n.translateToLocal(getTranslationKey(stack)+".name").trim();}
-    @Override public EnumActionResult onItemUse(EntityPlayer player,World world,BlockPos pos,EnumHand hand,EnumFacing facing,float x,float y,float z){tag(player.getHeldItem(hand));return super.onItemUse(player,world,pos,hand,facing,x,y,z);}
-    @Override public ActionResult<ItemStack> onItemRightClick(World world,EntityPlayer player,EnumHand hand){tag(player.getHeldItem(hand));return super.onItemRightClick(world,player,hand);}
+
+    static ResourceLocation legacyTarget(String id) {
+        return LEGACY_TARGETS.get(id);
+    }
+
+    public static ItemStack create(String name) {
+        ItemStack stack = new ItemStack(Items.SPAWN_EGG);
+        ItemMonsterPlacer.applyEntityIdToItemStack(stack, Content.id(name));
+        return stack;
+    }
+
+    public static NBTTagCompound migrate(NBTTagCompound saved) {
+        ResourceLocation target = legacyTarget(saved.getString("id"));
+        if (target == null) return saved;
+        NBTTagCompound result = saved.copy();
+        NBTTagCompound tag = result.getCompoundTag("tag");
+        NBTTagCompound entity = tag.getCompoundTag("EntityTag");
+        entity.setString("id", target.toString());
+        tag.setTag("EntityTag", entity);
+        result.setTag("tag", tag);
+        result.setString("id", "minecraft:spawn_egg");
+        result.setShort("Damage", (short) 0);
+        return result;
+    }
 }
