@@ -1,0 +1,182 @@
+{
+  "minecraft/tags/blocks/replaceable_by_trees.json": {
+    "values": [
+      "#minecraft:leaves",
+      "minecraft:grass",
+      "minecraft:fern",
+      "minecraft:dead_bush",
+      "minecraft:vine",
+      "minecraft:glow_lichen",
+      "minecraft:sunflower",
+      "minecraft:lilac",
+      "minecraft:rose_bush",
+      "minecraft:peony",
+      "minecraft:tall_grass",
+      "minecraft:large_fern",
+      "minecraft:hanging_roots",
+      "minecraft:pitcher_plant",
+      "minecraft:water",
+      "minecraft:seagrass",
+      "minecraft:tall_seagrass",
+      "minecraft:warped_roots",
+      "minecraft:nether_sprouts",
+      "minecraft:crimson_roots"
+    ]
+  },
+  "minecraft/tags/blocks/leaves.json": {
+    "values": [
+      "minecraft:jungle_leaves",
+      "minecraft:oak_leaves",
+      "minecraft:spruce_leaves",
+      "minecraft:dark_oak_leaves",
+      "minecraft:acacia_leaves",
+      "minecraft:birch_leaves",
+      "minecraft:azalea_leaves",
+      "minecraft:flowering_azalea_leaves",
+      "minecraft:mangrove_leaves",
+      "minecraft:cherry_leaves"
+    ]
+  },
+  "minecraft/tags/blocks/logs.json": {
+    "values": [
+      "#minecraft:logs_that_burn",
+      "#minecraft:crimson_stems",
+      "#minecraft:warped_stems"
+    ]
+  },
+  "minecraft/tags/blocks/logs_that_burn.json": {
+    "values": [
+      "#minecraft:dark_oak_logs",
+      "#minecraft:oak_logs",
+      "#minecraft:acacia_logs",
+      "#minecraft:birch_logs",
+      "#minecraft:jungle_logs",
+      "#minecraft:spruce_logs",
+      "#minecraft:mangrove_logs",
+      "#minecraft:cherry_logs"
+    ]
+  },
+  "minecraft/tags/blocks/dark_oak_logs.json": {
+    "values": [
+      "minecraft:dark_oak_log",
+      "minecraft:dark_oak_wood",
+      "minecraft:stripped_dark_oak_log",
+      "minecraft:stripped_dark_oak_wood"
+    ]
+  },
+  "minecraft/tags/blocks/oak_logs.json": {
+    "values": [
+      "minecraft:oak_log",
+      "minecraft:oak_wood",
+      "minecraft:stripped_oak_log",
+      "minecraft:stripped_oak_wood"
+    ]
+  },
+  "minecraft/tags/blocks/acacia_logs.json": {
+    "values": [
+      "minecraft:acacia_log",
+      "minecraft:acacia_wood",
+      "minecraft:stripped_acacia_log",
+      "minecraft:stripped_acacia_wood"
+    ]
+  },
+  "minecraft/tags/blocks/birch_logs.json": {
+    "values": [
+      "minecraft:birch_log",
+      "minecraft:birch_wood",
+      "minecraft:stripped_birch_log",
+      "minecraft:stripped_birch_wood"
+    ]
+  },
+  "minecraft/tags/blocks/jungle_logs.json": {
+    "values": [
+      "minecraft:jungle_log",
+      "minecraft:jungle_wood",
+      "minecraft:stripped_jungle_log",
+      "minecraft:stripped_jungle_wood"
+    ]
+  },
+  "minecraft/tags/blocks/spruce_logs.json": {
+    "values": [
+      "minecraft:spruce_log",
+      "minecraft:spruce_wood",
+      "minecraft:stripped_spruce_log",
+      "minecraft:stripped_spruce_wood"
+    ]
+  },
+  "minecraft/tags/blocks/mangrove_logs.json": {
+    "values": [
+      "minecraft:mangrove_log",
+      "minecraft:mangrove_wood",
+      "minecraft:stripped_mangrove_log",
+      "minecraft:stripped_mangrove_wood"
+    ]
+  },
+  "minecraft/tags/blocks/cherry_logs.json": {
+    "values": [
+      "minecraft:cherry_log",
+      "minecraft:cherry_wood",
+      "minecraft:stripped_cherry_log",
+      "minecraft:stripped_cherry_wood"
+    ]
+  },
+  "minecraft/tags/blocks/crimson_stems.json": {
+    "values": [
+      "minecraft:crimson_stem",
+      "minecraft:stripped_crimson_stem",
+      "minecraft:crimson_hyphae",
+      "minecraft:stripped_crimson_hyphae"
+    ]
+  },
+  "minecraft/tags/blocks/warped_stems.json": {
+    "values": [
+      "minecraft:warped_stem",
+      "minecraft:stripped_warped_stem",
+      "minecraft:warped_hyphae",
+      "minecraft:stripped_warped_hyphae"
+    ]
+  },
+  "minecraft/tags/blocks/dirt.json": {
+    "values": [
+      "minecraft:dirt",
+      "minecraft:grass_block",
+      "minecraft:podzol",
+      "minecraft:coarse_dirt",
+      "minecraft:mycelium",
+      "minecraft:rooted_dirt",
+      "minecraft:moss_block",
+      "minecraft:mud",
+      "minecraft:muddy_mangrove_roots"
+    ]
+  },
+  "minecraft/tags/blocks/features_cannot_replace.json": {
+    "values": [
+      "minecraft:bedrock",
+      "minecraft:spawner",
+      "minecraft:chest",
+      "minecraft:end_portal_frame",
+      "minecraft:reinforced_deepslate"
+    ]
+  },
+  "minecraft/tags/blocks/lava_pool_stone_cannot_replace.json": {
+    "values": [
+      "#minecraft:features_cannot_replace",
+      "#minecraft:leaves",
+      "#minecraft:logs"
+    ]
+  },
+  "minecraft/tags/blocks/snow_layer_cannot_survive_on.json": {
+    "values": [
+      "minecraft:ice",
+      "minecraft:packed_ice",
+      "minecraft:barrier"
+    ]
+  },
+  "minecraft/tags/blocks/snow_layer_can_survive_on.json": {
+    "values": [
+      "minecraft:honey_block",
+      "minecraft:soul_sand",
+      "minecraft:mud"
+    ]
+  }
+}

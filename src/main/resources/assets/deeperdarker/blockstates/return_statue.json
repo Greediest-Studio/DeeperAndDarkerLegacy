@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "deeperdarker:return_statue_lower"
+    },
+    "half=upper": {
+      "model": "deeperdarker:return_statue_upper"
+    }
+  }
+}

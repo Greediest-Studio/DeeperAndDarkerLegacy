@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deeperdarker:sculk_stone_slab"
+    },
+    "type=double": {
+      "model": "deeperdarker:sculk_stone"
+    },
+    "type=top": {
+      "model": "deeperdarker:sculk_stone_slab_top"
+    }
+  }
+}

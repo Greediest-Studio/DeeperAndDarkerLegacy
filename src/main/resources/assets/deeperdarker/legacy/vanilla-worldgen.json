@@ -1,0 +1,165 @@
+{
+  "minecraft/worldgen/placed_feature/fossil_upper.json": {
+    "feature": "minecraft:fossil_coal",
+    "placement": [
+      {
+        "type": "minecraft:rarity_filter",
+        "chance": 64
+      },
+      {
+        "type": "minecraft:in_square"
+      },
+      {
+        "type": "minecraft:height_range",
+        "height": {
+          "type": "minecraft:uniform",
+          "max_inclusive": {
+            "below_top": 0
+          },
+          "min_inclusive": {
+            "absolute": 0
+          }
+        }
+      },
+      {
+        "type": "minecraft:biome"
+      }
+    ]
+  },
+  "minecraft/worldgen/placed_feature/fossil_lower.json": {
+    "feature": "minecraft:fossil_diamonds",
+    "placement": [
+      {
+        "type": "minecraft:rarity_filter",
+        "chance": 64
+      },
+      {
+        "type": "minecraft:in_square"
+      },
+      {
+        "type": "minecraft:height_range",
+        "height": {
+          "type": "minecraft:uniform",
+          "max_inclusive": {
+            "absolute": -8
+          },
+          "min_inclusive": {
+            "above_bottom": 0
+          }
+        }
+      },
+      {
+        "type": "minecraft:biome"
+      }
+    ]
+  },
+  "minecraft/worldgen/configured_feature/fossil_coal.json": {
+    "type": "minecraft:fossil",
+    "config": {
+      "fossil_processors": "minecraft:fossil_rot",
+      "fossil_structures": [
+        "minecraft:fossil/spine_1",
+        "minecraft:fossil/spine_2",
+        "minecraft:fossil/spine_3",
+        "minecraft:fossil/spine_4",
+        "minecraft:fossil/skull_1",
+        "minecraft:fossil/skull_2",
+        "minecraft:fossil/skull_3",
+        "minecraft:fossil/skull_4"
+      ],
+      "max_empty_corners_allowed": 4,
+      "overlay_processors": "minecraft:fossil_coal",
+      "overlay_structures": [
+        "minecraft:fossil/spine_1_coal",
+        "minecraft:fossil/spine_2_coal",
+        "minecraft:fossil/spine_3_coal",
+        "minecraft:fossil/spine_4_coal",
+        "minecraft:fossil/skull_1_coal",
+        "minecraft:fossil/skull_2_coal",
+        "minecraft:fossil/skull_3_coal",
+        "minecraft:fossil/skull_4_coal"
+      ]
+    }
+  },
+  "minecraft/worldgen/configured_feature/fossil_diamonds.json": {
+    "type": "minecraft:fossil",
+    "config": {
+      "fossil_processors": "minecraft:fossil_rot",
+      "fossil_structures": [
+        "minecraft:fossil/spine_1",
+        "minecraft:fossil/spine_2",
+        "minecraft:fossil/spine_3",
+        "minecraft:fossil/spine_4",
+        "minecraft:fossil/skull_1",
+        "minecraft:fossil/skull_2",
+        "minecraft:fossil/skull_3",
+        "minecraft:fossil/skull_4"
+      ],
+      "max_empty_corners_allowed": 4,
+      "overlay_processors": "minecraft:fossil_diamonds",
+      "overlay_structures": [
+        "minecraft:fossil/spine_1_coal",
+        "minecraft:fossil/spine_2_coal",
+        "minecraft:fossil/spine_3_coal",
+        "minecraft:fossil/spine_4_coal",
+        "minecraft:fossil/skull_1_coal",
+        "minecraft:fossil/skull_2_coal",
+        "minecraft:fossil/skull_3_coal",
+        "minecraft:fossil/skull_4_coal"
+      ]
+    }
+  },
+  "minecraft/worldgen/processor_list/fossil_rot.json": {
+    "processors": [
+      {
+        "integrity": 0.9,
+        "processor_type": "minecraft:block_rot"
+      },
+      {
+        "processor_type": "minecraft:protected_blocks",
+        "value": "#minecraft:features_cannot_replace"
+      }
+    ]
+  },
+  "minecraft/worldgen/processor_list/fossil_coal.json": {
+    "processors": [
+      {
+        "integrity": 0.1,
+        "processor_type": "minecraft:block_rot"
+      },
+      {
+        "processor_type": "minecraft:protected_blocks",
+        "value": "#minecraft:features_cannot_replace"
+      }
+    ]
+  },
+  "minecraft/worldgen/processor_list/fossil_diamonds.json": {
+    "processors": [
+      {
+        "integrity": 0.1,
+        "processor_type": "minecraft:block_rot"
+      },
+      {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "block": "minecraft:coal_ore",
+              "predicate_type": "minecraft:block_match"
+            },
+            "location_predicate": {
+              "predicate_type": "minecraft:always_true"
+            },
+            "output_state": {
+              "Name": "minecraft:deepslate_diamond_ore"
+            }
+          }
+        ]
+      },
+      {
+        "processor_type": "minecraft:protected_blocks",
+        "value": "#minecraft:features_cannot_replace"
+      }
+    ]
+  }
+}

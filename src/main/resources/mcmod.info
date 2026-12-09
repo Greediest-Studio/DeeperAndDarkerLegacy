@@ -1,12 +1,9 @@
 [{
-	"modid": "${mod_id}",
-	"name": "${mod_name}",
-	"version": "${mod_version}",
-	"mcversion": "1.12.2",
-	"description": "${mod_description}",
-	"authorList": ["${mod_authors}"],
-	"credits": "${mod_credits}",
-	"url": "${mod_url}",
-	"updateJSON": "${mod_update_json}",
-	"logoFile": "${mod_logo_path}"
+ "modid": "deeperdarker", "name": "Deeper And Darker Legacy", "version": "${version}",
+ "mcversion": "1.12.2", "description": "Deeper and Darker for the shared FFD / Sculk Core world.",
+ "authorList": ["Kyanite Mods", "Greediest Studio"],
+ "url": "https://github.com/Greediest-Studio/DeeperAndDarkerLegacy",
+ "credits": "Original Deeper and Darker by Kyanite Mods; see AUTHORS and NOTICE.md.",
+ "requiredMods": ["farmers_future_delight@[1.7.2,)", "sculk_core@[1.0.0,)"],
+ "useDependencyInformation": true
 }]

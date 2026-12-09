@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "snowy=false": {
+      "model": "deeperdarker:sculk_tubers"
+    },
+    "snowy=true": {
+      "model": "deeperdarker:sculk_tubers_snowy"
+    }
+  }
+}

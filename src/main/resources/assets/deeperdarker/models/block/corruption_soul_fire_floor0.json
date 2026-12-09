@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fire_floor",
+  "textures": {
+    "fire": "deeperdarker:block/corruption_soul_fire_0",
+    "particle": "deeperdarker:block/corruption_soul_fire_0"
+  }
+}

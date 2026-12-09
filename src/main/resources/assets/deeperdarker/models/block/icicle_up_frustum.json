@@ -1,0 +1,6 @@
+{
+  "parent": "farmers_future_delight:block/pointed_dripstone",
+  "textures": {
+    "cross": "deeperdarker:block/icicle_up_frustum"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "deeperdarker:gloomslate_brick_slab"
+    },
+    "type=double": {
+      "model": "deeperdarker:gloomslate_bricks"
+    },
+    "type=top": {
+      "model": "deeperdarker:gloomslate_brick_slab_top"
+    }
+  }
+}

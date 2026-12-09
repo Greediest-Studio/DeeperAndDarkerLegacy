@@ -1,0 +1,40 @@
+{
+  "models": [
+    "AcidSpriteModel",
+    "AnglerFishModel",
+    "BloomingGolemModel",
+    "BubbloxModel",
+    "FloaterModel",
+    "OvercastVesselModel",
+    "OverseerCrystalModel",
+    "OverseerModel",
+    "PotModel",
+    "PotterModel",
+    "PottyModel",
+    "SculkCentipedeModel",
+    "SculkLeechModel",
+    "SculkMillipedeModel",
+    "SculkSnapperModel",
+    "ShatteredHeadModel",
+    "ShatteredModel",
+    "ShriekWormModel",
+    "SludgeModel",
+    "StalkerModel",
+    "SunglassesModel"
+  ],
+  "animations": [
+    "AcidSpriteAnimation",
+    "AnglerFishAnimation",
+    "PotAnimation",
+    "PotterAnimation",
+    "SculkCentipedeAnimation",
+    "SculkLeechAnimation",
+    "SculkSnapperAnimation",
+    "ShatteredAnimation",
+    "ShriekWormAnimation",
+    "StalkerAnimation"
+  ],
+  "manual_models": {
+    "HelmetHornsModel": "Mesh root not found"
+  }
+}

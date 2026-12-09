@@ -1,0 +1,36 @@
+{
+  "upstream_commit": "4a7ed88290f02dec11a98867b1f1ef7ef7924e1e",
+  "blocks": 215,
+  "standalone_items": 129,
+  "entity_types": 26,
+  "assets": 1876,
+  "data_files": 1274,
+  "biomes": [
+    "deeperdarker/worldgen/biome/acid_floes.json",
+    "deeperdarker/worldgen/biome/blooming_caverns.json",
+    "deeperdarker/worldgen/biome/darklands.json",
+    "deeperdarker/worldgen/biome/deeplands.json",
+    "deeperdarker/worldgen/biome/echoing_forest.json",
+    "deeperdarker/worldgen/biome/lush_deeplands.json",
+    "deeperdarker/worldgen/biome/overcast_columns.json",
+    "deeperdarker/worldgen/biome/sculk_spruce_forest.json"
+  ],
+  "recipe_types": {
+    "deeperdarker:crafting_special_acidresistantitem": 1,
+    "deeperdarker:crafting_special_addcrystallizedamberitem": 1,
+    "deeperdarker:crafting_special_addhorns": 1,
+    "minecraft:crafting_shaped": 128,
+    "deeperdarker:crafting_special_augmentshield": 1,
+    "minecraft:crafting_shapeless": 19,
+    "minecraft:stonecutting": 88,
+    "minecraft:blasting": 17,
+    "minecraft:smelting": 23,
+    "minecraft:smithing_transform": 30,
+    "deeperdarker:crafting_special_removehorns": 1,
+    "deeperdarker:crafting_special_sculktransmitterdye": 1,
+    "deeperdarker:crafting_special_smoothcrystallizedamber": 1,
+    "farmersdelight:cutting": 9,
+    "create:crushing": 16,
+    "create:cutting": 6
+  }
+}

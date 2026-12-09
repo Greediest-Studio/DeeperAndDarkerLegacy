@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "deeperdarker:sculk_lantern"
+    },
+    "hanging=true": {
+      "model": "deeperdarker:sculk_lantern_hanging"
+    }
+  }
+}

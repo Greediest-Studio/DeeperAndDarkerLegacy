@@ -1,0 +1,5124 @@
+{
+  "upstream": "4a7ed88290f02dec11a98867b1f1ef7ef7924e1e",
+  "blocks": [
+    {
+      "id": "enriched_echo_log",
+      "constant": "ENRICHED_ECHO_LOG",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"enriched_echo_log\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.COLOR_LIGHT_GRAY : MapColor.COLOR_PURPLE)))",
+      "copy": "oak_log",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "echo_log",
+      "constant": "ECHO_LOG",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"echo_log\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.COLOR_LIGHT_GRAY : MapColor.COLOR_PURPLE)))",
+      "copy": "oak_log",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "echo_wood",
+      "constant": "ECHO_WOOD",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"echo_wood\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_PURPLE)))",
+      "copy": "oak_wood",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "stripped_echo_log",
+      "constant": "STRIPPED_ECHO_LOG",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"stripped_echo_log\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_LOG).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "stripped_oak_log",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "stripped_echo_wood",
+      "constant": "STRIPPED_ECHO_WOOD",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"stripped_echo_wood\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "stripped_oak_wood",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "echo_planks",
+      "constant": "ECHO_PLANKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"echo_planks\", new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_planks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_stairs",
+      "constant": "ECHO_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"echo_stairs\", new StairBlock(ECHO_PLANKS.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_stairs",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "echo_slab",
+      "constant": "ECHO_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"echo_slab\", new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_slab",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "echo_fence",
+      "constant": "ECHO_FENCE",
+      "base": "FenceBlock",
+      "item": true,
+      "source": "register(\"echo_fence\", new FenceBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_fence",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_fence_gate",
+      "constant": "ECHO_FENCE_GATE",
+      "base": "FenceGateBlock",
+      "item": true,
+      "source": "register(\"echo_fence_gate\", new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO))",
+      "copy": "oak_fence_gate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "in_wall": [
+          "false",
+          "true"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "echo_door",
+      "constant": "ECHO_DOOR",
+      "base": "DoorBlock",
+      "item": true,
+      "source": "register(\"echo_door\", new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO_SET))",
+      "copy": "oak_door",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ],
+        "hinge": [
+          "left",
+          "right"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "echo_trapdoor",
+      "constant": "ECHO_TRAPDOOR",
+      "base": "TrapDoorBlock",
+      "item": true,
+      "source": "register(\"echo_trapdoor\", new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO_SET))",
+      "copy": "oak_trapdoor",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "echo_pressure_plate",
+      "constant": "ECHO_PRESSURE_PLATE",
+      "base": "PressurePlateBlock",
+      "item": true,
+      "source": "register(\"echo_pressure_plate\", new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO_SET))",
+      "copy": "oak_pressure_plate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "echo_button",
+      "constant": "ECHO_BUTTON",
+      "base": "ButtonBlock",
+      "item": true,
+      "source": "register(\"echo_button\", new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), ECHO_SET, 30, true))",
+      "copy": "oak_button",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "face": [
+          "ceiling",
+          "floor",
+          "wall"
+        ],
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "echo_leaves",
+      "constant": "ECHO_LEAVES",
+      "base": "LeavesBlock",
+      "item": true,
+      "source": "register(\"echo_leaves\", new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_PURPLE)))",
+      "copy": "oak_leaves",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_sapling",
+      "constant": "ECHO_SAPLING",
+      "base": "SaplingBlock",
+      "item": true,
+      "source": "register(\"echo_sapling\", new SaplingBlock(new EchoTreeGrower(), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)) {\n        @Override\n        public boolean mayPlaceOn(BlockState pState, BlockGetter pLevel, BlockPos pPos) {\n            return pState.is(DDTags.Blocks.ECHO_SOIL);\n        }\n    })",
+      "copy": "oak_sapling",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_sign",
+      "constant": "ECHO_SIGN",
+      "base": "StandingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"echo_sign\", new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_wall_sign",
+      "constant": "ECHO_WALL_SIGN",
+      "base": "WallSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"echo_wall_sign\", new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(ECHO_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_hanging_sign",
+      "constant": "ECHO_HANGING_SIGN",
+      "base": "CeilingHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"echo_hanging_sign\", new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_wall_hanging_sign",
+      "constant": "ECHO_WALL_HANGING_SIGN",
+      "base": "WallHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"echo_wall_hanging_sign\", new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(ECHO_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), ECHO) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "potted_echo_sapling",
+      "constant": "POTTED_ECHO_SAPLING",
+      "base": "FlowerPotBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"potted_echo_sapling\", createFlowerPot(ECHO_SAPLING))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "blooming_stem",
+      "constant": "BLOOMING_STEM",
+      "base": "BloomingStemBlock",
+      "item": true,
+      "source": "register(\"blooming_stem\", new BloomingStemBlock(BlockBehaviour.Properties.of().strength(1f).randomTicks().sound(SoundType.WOOD).mapColor(MapColor.COLOR_CYAN).ignitedByLava().noOcclusion()))",
+      "hardness": 1.0,
+      "sound": "WOOD",
+      "no_collision": false,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "stripped_blooming_stem",
+      "constant": "STRIPPED_BLOOMING_STEM",
+      "base": "BloomingStemBlock",
+      "item": true,
+      "source": "register(\"stripped_blooming_stem\", new BloomingStemBlock(BlockBehaviour.Properties.copy(BLOOMING_STEM).mapColor(MapColor.GLOW_LICHEN)))",
+      "copy": "blooming_stem",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_planks",
+      "constant": "BLOOM_PLANKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"bloom_planks\", new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).mapColor(MapColor.GLOW_LICHEN)))",
+      "copy": "oak_planks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_stairs",
+      "constant": "BLOOM_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"bloom_stairs\", new StairBlock(BLOOM_PLANKS.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS).mapColor(MapColor.GLOW_LICHEN)))",
+      "copy": "oak_stairs",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "bloom_slab",
+      "constant": "BLOOM_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"bloom_slab\", new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).mapColor(MapColor.GLOW_LICHEN)))",
+      "copy": "oak_slab",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "bloom_fence",
+      "constant": "BLOOM_FENCE",
+      "base": "FenceBlock",
+      "item": true,
+      "source": "register(\"bloom_fence\", new FenceBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).mapColor(MapColor.GLOW_LICHEN)))",
+      "copy": "oak_fence",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_fence_gate",
+      "constant": "BLOOM_FENCE_GATE",
+      "base": "FenceGateBlock",
+      "item": true,
+      "source": "register(\"bloom_fence_gate\", new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.GLOW_LICHEN), BLOOM))",
+      "copy": "oak_fence_gate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "in_wall": [
+          "false",
+          "true"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "bloom_door",
+      "constant": "BLOOM_DOOR",
+      "base": "DoorBlock",
+      "item": true,
+      "source": "register(\"bloom_door\", new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(MapColor.GLOW_LICHEN), BLOOM_SET))",
+      "copy": "oak_door",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ],
+        "hinge": [
+          "left",
+          "right"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "bloom_trapdoor",
+      "constant": "BLOOM_TRAPDOOR",
+      "base": "TrapDoorBlock",
+      "item": true,
+      "source": "register(\"bloom_trapdoor\", new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.GLOW_LICHEN), BLOOM_SET))",
+      "copy": "oak_trapdoor",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "bloom_pressure_plate",
+      "constant": "BLOOM_PRESSURE_PLATE",
+      "base": "PressurePlateBlock",
+      "item": true,
+      "source": "register(\"bloom_pressure_plate\", new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.GLOW_LICHEN), BLOOM_SET))",
+      "copy": "oak_pressure_plate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "bloom_button",
+      "constant": "BLOOM_BUTTON",
+      "base": "ButtonBlock",
+      "item": true,
+      "source": "register(\"bloom_button\", new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), BLOOM_SET, 30, true))",
+      "copy": "oak_button",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "face": [
+          "ceiling",
+          "floor",
+          "wall"
+        ],
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "bloom_sign",
+      "constant": "BLOOM_SIGN",
+      "base": "StandingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"bloom_sign\", new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).mapColor(MapColor.GLOW_LICHEN), BLOOM) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_wall_sign",
+      "constant": "BLOOM_WALL_SIGN",
+      "base": "WallSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"bloom_wall_sign\", new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(BLOOM_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), BLOOM) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_hanging_sign",
+      "constant": "BLOOM_HANGING_SIGN",
+      "base": "CeilingHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"bloom_hanging_sign\", new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), BLOOM) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "bloom_wall_hanging_sign",
+      "constant": "BLOOM_WALL_HANGING_SIGN",
+      "base": "WallHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"bloom_wall_hanging_sign\", new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(BLOOM_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), BLOOM) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "potted_blooming_stem",
+      "constant": "POTTED_BLOOMING_STEM",
+      "base": "FlowerPotBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"potted_blooming_stem\", createFlowerPot(BLOOMING_STEM))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_log",
+      "constant": "SCULK_SPRUCE_LOG",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_log\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG).mapColor(state -> state.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? MapColor.COLOR_LIGHT_GRAY : MapColor.COLOR_CYAN)))",
+      "copy": "oak_log",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_wood",
+      "constant": "SCULK_SPRUCE_WOOD",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_wood\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_CYAN)))",
+      "copy": "oak_wood",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "stripped_sculk_spruce_log",
+      "constant": "STRIPPED_SCULK_SPRUCE_LOG",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"stripped_sculk_spruce_log\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_LOG).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "stripped_oak_log",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "stripped_sculk_spruce_wood",
+      "constant": "STRIPPED_SCULK_SPRUCE_WOOD",
+      "base": "RotatedPillarBlock",
+      "item": true,
+      "source": "register(\"stripped_sculk_spruce_wood\", new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "stripped_oak_wood",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "axis": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_planks",
+      "constant": "SCULK_SPRUCE_PLANKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_spruce_planks\", new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_planks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_stairs",
+      "constant": "SCULK_SPRUCE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_stairs\", new StairBlock(SCULK_SPRUCE_PLANKS.defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_stairs",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_slab",
+      "constant": "SCULK_SPRUCE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_slab\", new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_slab",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_fence",
+      "constant": "SCULK_SPRUCE_FENCE",
+      "base": "FenceBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_fence\", new FenceBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE).mapColor(MapColor.COLOR_LIGHT_GRAY)))",
+      "copy": "oak_fence",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_fence_gate",
+      "constant": "SCULK_SPRUCE_FENCE_GATE",
+      "base": "FenceGateBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_fence_gate\", new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE))",
+      "copy": "oak_fence_gate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "in_wall": [
+          "false",
+          "true"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_door",
+      "constant": "SCULK_SPRUCE_DOOR",
+      "base": "DoorBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_door\", new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE_SET))",
+      "copy": "oak_door",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "lower",
+          "upper"
+        ],
+        "hinge": [
+          "left",
+          "right"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_trapdoor",
+      "constant": "SCULK_SPRUCE_TRAPDOOR",
+      "base": "TrapDoorBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_trapdoor\", new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE_SET))",
+      "copy": "oak_trapdoor",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "open": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_pressure_plate",
+      "constant": "SCULK_SPRUCE_PRESSURE_PLATE",
+      "base": "PressurePlateBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_pressure_plate\", new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE_SET))",
+      "copy": "oak_pressure_plate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_button",
+      "constant": "SCULK_SPRUCE_BUTTON",
+      "base": "ButtonBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_button\", new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), SCULK_SPRUCE_SET, 30, true))",
+      "copy": "oak_button",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "face": [
+          "ceiling",
+          "floor",
+          "wall"
+        ],
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "powered": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_spruce_leaves",
+      "constant": "SCULK_SPRUCE_LEAVES",
+      "base": "LeavesBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_leaves\", new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES).mapColor(MapColor.SNOW)))",
+      "copy": "oak_leaves",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_sapling",
+      "constant": "SCULK_SPRUCE_SAPLING",
+      "base": "SaplingBlock",
+      "item": true,
+      "source": "register(\"sculk_spruce_sapling\", new SaplingBlock(new SculkSpruceTreeGrower(), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)) {\n        @Override\n        public boolean mayPlaceOn(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos) {\n            return super.mayPlaceOn(blockState, blockGetter, blockPos) || blockState.is(Blocks.SNOW_BLOCK) || blockState.is(SNOWY_SCULK_PERMAFROST) || blockState.is(SCULK_STONE);\n        }\n    })",
+      "copy": "oak_sapling",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_sign",
+      "constant": "SCULK_SPRUCE_SIGN",
+      "base": "StandingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_spruce_sign\", new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_wall_sign",
+      "constant": "SCULK_SPRUCE_WALL_SIGN",
+      "base": "WallSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_spruce_wall_sign\", new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN).dropsLike(SCULK_SPRUCE_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_hanging_sign",
+      "constant": "SCULK_SPRUCE_HANGING_SIGN",
+      "base": "CeilingHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_spruce_hanging_sign\", new CeilingHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_spruce_wall_hanging_sign",
+      "constant": "SCULK_SPRUCE_WALL_HANGING_SIGN",
+      "base": "WallHangingSignBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_spruce_wall_hanging_sign\", new WallHangingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_HANGING_SIGN).dropsLike(SCULK_SPRUCE_HANGING_SIGN).mapColor(MapColor.COLOR_LIGHT_GRAY), SCULK_SPRUCE) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pPos, BlockState pState) {\n            return new DDHangingSignBlockEntity(pPos, pState);\n        }\n    })",
+      "copy": "oak_wall_hanging_sign",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "potted_sculk_spruce_sapling",
+      "constant": "POTTED_SCULK_SPRUCE_SAPLING",
+      "base": "FlowerPotBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"potted_sculk_spruce_sapling\", createFlowerPot(SCULK_SPRUCE_SAPLING))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone",
+      "constant": "SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_stone\", new Block(BlockBehaviour.Properties.copy(Blocks.STONE).mapColor(MapColor.COLOR_CYAN).sound(DDSounds.SCULK_STONE).requiresCorrectToolForDrops()))",
+      "copy": "stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_stairs",
+      "constant": "SCULK_STONE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_stairs\", new StairBlock(SCULK_STONE.defaultBlockState(), BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_slab",
+      "constant": "SCULK_STONE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_wall",
+      "constant": "SCULK_STONE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_wall\", new WallBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cobbled_sculk_stone",
+      "constant": "COBBLED_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"cobbled_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cobbled_sculk_stone_stairs",
+      "constant": "COBBLED_SCULK_STONE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"cobbled_sculk_stone_stairs\", new StairBlock(COBBLED_SCULK_STONE.defaultBlockState(), BlockBehaviour.Properties.copy(COBBLED_SCULK_STONE)))",
+      "copy": "cobbled_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "cobbled_sculk_stone_slab",
+      "constant": "COBBLED_SCULK_STONE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"cobbled_sculk_stone_slab\", new SlabBlock(BlockBehaviour.Properties.copy(COBBLED_SCULK_STONE)))",
+      "copy": "cobbled_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "cobbled_sculk_stone_wall",
+      "constant": "COBBLED_SCULK_STONE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"cobbled_sculk_stone_wall\", new WallBlock(BlockBehaviour.Properties.copy(COBBLED_SCULK_STONE)))",
+      "copy": "cobbled_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "polished_sculk_stone",
+      "constant": "POLISHED_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"polished_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "polished_sculk_stone_stairs",
+      "constant": "POLISHED_SCULK_STONE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"polished_sculk_stone_stairs\", new StairBlock(POLISHED_SCULK_STONE.defaultBlockState(), BlockBehaviour.Properties.copy(POLISHED_SCULK_STONE)))",
+      "copy": "polished_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "polished_sculk_stone_slab",
+      "constant": "POLISHED_SCULK_STONE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"polished_sculk_stone_slab\", new SlabBlock(BlockBehaviour.Properties.copy(POLISHED_SCULK_STONE)))",
+      "copy": "polished_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "polished_sculk_stone_wall",
+      "constant": "POLISHED_SCULK_STONE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"polished_sculk_stone_wall\", new WallBlock(BlockBehaviour.Properties.copy(POLISHED_SCULK_STONE)))",
+      "copy": "polished_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_bricks",
+      "constant": "SCULK_STONE_BRICKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_stone_bricks\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_brick_stairs",
+      "constant": "SCULK_STONE_BRICK_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_brick_stairs\", new StairBlock(SCULK_STONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(SCULK_STONE_BRICKS)))",
+      "copy": "sculk_stone_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_brick_slab",
+      "constant": "SCULK_STONE_BRICK_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_brick_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SCULK_STONE_BRICKS)))",
+      "copy": "sculk_stone_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_brick_wall",
+      "constant": "SCULK_STONE_BRICK_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_brick_wall\", new WallBlock(BlockBehaviour.Properties.copy(SCULK_STONE_BRICKS)))",
+      "copy": "sculk_stone_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_tiles",
+      "constant": "SCULK_STONE_TILES",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_stone_tiles\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_tile_stairs",
+      "constant": "SCULK_STONE_TILE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_tile_stairs\", new StairBlock(SCULK_STONE_TILES.defaultBlockState(), BlockBehaviour.Properties.copy(SCULK_STONE_TILES)))",
+      "copy": "sculk_stone_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_tile_slab",
+      "constant": "SCULK_STONE_TILE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_tile_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SCULK_STONE_TILES)))",
+      "copy": "sculk_stone_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_stone_tile_wall",
+      "constant": "SCULK_STONE_TILE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_tile_wall\", new WallBlock(BlockBehaviour.Properties.copy(SCULK_STONE_TILES)))",
+      "copy": "sculk_stone_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "smooth_sculk_stone",
+      "constant": "SMOOTH_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"smooth_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "smooth_sculk_stone_stairs",
+      "constant": "SMOOTH_SCULK_STONE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"smooth_sculk_stone_stairs\", new StairBlock(SMOOTH_SCULK_STONE.defaultBlockState(), BlockBehaviour.Properties.copy(SMOOTH_SCULK_STONE)))",
+      "copy": "smooth_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "smooth_sculk_stone_slab",
+      "constant": "SMOOTH_SCULK_STONE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"smooth_sculk_stone_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SMOOTH_SCULK_STONE)))",
+      "copy": "smooth_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "smooth_sculk_stone_wall",
+      "constant": "SMOOTH_SCULK_STONE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"smooth_sculk_stone_wall\", new WallBlock(BlockBehaviour.Properties.copy(SMOOTH_SCULK_STONE)))",
+      "copy": "smooth_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cut_sculk_stone",
+      "constant": "CUT_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"cut_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cut_sculk_stone_stairs",
+      "constant": "CUT_SCULK_STONE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"cut_sculk_stone_stairs\", new StairBlock(CUT_SCULK_STONE.defaultBlockState(), BlockBehaviour.Properties.copy(CUT_SCULK_STONE)))",
+      "copy": "cut_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "cut_sculk_stone_slab",
+      "constant": "CUT_SCULK_STONE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"cut_sculk_stone_slab\", new SlabBlock(BlockBehaviour.Properties.copy(CUT_SCULK_STONE)))",
+      "copy": "cut_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "cut_sculk_stone_wall",
+      "constant": "CUT_SCULK_STONE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"cut_sculk_stone_wall\", new WallBlock(BlockBehaviour.Properties.copy(CUT_SCULK_STONE)))",
+      "copy": "cut_sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "chiseled_sculk_stone",
+      "constant": "CHISELED_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"chiseled_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_fern",
+      "constant": "SCULK_FERN",
+      "base": "SculkFernBlock",
+      "item": true,
+      "source": "register(\"sculk_fern\", new SculkFernBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).replaceable().noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XYZ).ignitedByLava().pushReaction(PushReaction.DESTROY)))",
+      "sound": "GRASS",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "large_sculk_fern",
+      "constant": "LARGE_SCULK_FERN",
+      "base": "LargeSculkFernBlock",
+      "item": true,
+      "source": "register(\"large_sculk_fern\", new LargeSculkFernBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).replaceable().noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.DESTROY)))",
+      "sound": "GRASS",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {
+        "half": [
+          "lower",
+          "upper"
+        ]
+      }
+    },
+    {
+      "id": "sculk_permafrost",
+      "constant": "SCULK_PERMAFROST",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_permafrost\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE).strength(1.5f, 4f).mapColor(MapColor.ICE)))",
+      "copy": "sculk_stone",
+      "hardness": 1.5,
+      "resistance": 4.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "snowy_sculk_permafrost",
+      "constant": "SNOWY_SCULK_PERMAFROST",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"snowy_sculk_permafrost\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE).strength(1.5f, 4f).mapColor(MapColor.SNOW)))",
+      "copy": "sculk_stone",
+      "hardness": 1.5,
+      "resistance": 4.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_tubers",
+      "constant": "SCULK_TUBERS",
+      "base": "SculkTubersBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_tubers\", new SculkTubersBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT).offsetType(BlockBehaviour.OffsetType.XYZ).mapColor(state -> state.getValue(BlockStateProperties.SNOWY) ? MapColor.SNOW : MapColor.GRASS)))",
+      "copy": "wheat",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "snowy": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "icicle",
+      "constant": "ICICLE",
+      "base": "IcicleBlock",
+      "item": true,
+      "source": "register(\"icicle\", new IcicleBlock(BlockBehaviour.Properties.copy(Blocks.POINTED_DRIPSTONE).mapColor(MapColor.ICE).friction(0.98f).randomTicks().strength(0.25f).sound(SoundType.GLASS).lightLevel(state -> 3)))",
+      "copy": "pointed_dripstone",
+      "hardness": 0.25,
+      "light": 3,
+      "sound": "GLASS",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "thickness": [
+          "base",
+          "frustum",
+          "middle",
+          "tip",
+          "tip_merge"
+        ],
+        "vertical_direction": [
+          "down",
+          "up"
+        ]
+      }
+    },
+    {
+      "id": "blooming_sculk_stone",
+      "constant": "BLOOMING_SCULK_STONE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"blooming_sculk_stone\", new Block(BlockBehaviour.Properties.copy(SCULK_STONE).strength(1.5f, 4f).mapColor(MapColor.COLOR_LIGHT_BLUE)))",
+      "copy": "sculk_stone",
+      "hardness": 1.5,
+      "resistance": 4.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "blooming_moss_block",
+      "constant": "BLOOMING_MOSS_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"blooming_moss_block\", new Block(BlockBehaviour.Properties.copy(Blocks.MOSS_BLOCK).sound(SoundType.SCULK).mapColor(MapColor.COLOR_LIGHT_BLUE)))",
+      "copy": "moss_block",
+      "sound": "SCULK",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_berry",
+      "constant": "SCULK_BERRY",
+      "base": "SculkBerryBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_berry\", new SculkBerryBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT).mapColor(state -> MapColor.COLOR_CYAN)))",
+      "copy": "wheat",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "age": [
+          "0",
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate",
+      "constant": "GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"gloomslate\", new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE).strength(2.5f, 4.5f).mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops()))",
+      "copy": "deepslate",
+      "hardness": 2.5,
+      "resistance": 4.5,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_stairs",
+      "constant": "GLOOMSLATE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"gloomslate_stairs\", new StairBlock(GLOOMSLATE.defaultBlockState(), BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_slab",
+      "constant": "GLOOMSLATE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"gloomslate_slab\", new SlabBlock(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_wall",
+      "constant": "GLOOMSLATE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"gloomslate_wall\", new WallBlock(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cobbled_gloomslate",
+      "constant": "COBBLED_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"cobbled_gloomslate\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cobbled_gloomslate_stairs",
+      "constant": "COBBLED_GLOOMSLATE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"cobbled_gloomslate_stairs\", new StairBlock(COBBLED_GLOOMSLATE.defaultBlockState(), BlockBehaviour.Properties.copy(COBBLED_GLOOMSLATE)))",
+      "copy": "cobbled_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "cobbled_gloomslate_slab",
+      "constant": "COBBLED_GLOOMSLATE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"cobbled_gloomslate_slab\", new SlabBlock(BlockBehaviour.Properties.copy(COBBLED_GLOOMSLATE)))",
+      "copy": "cobbled_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "cobbled_gloomslate_wall",
+      "constant": "COBBLED_GLOOMSLATE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"cobbled_gloomslate_wall\", new WallBlock(BlockBehaviour.Properties.copy(COBBLED_GLOOMSLATE)))",
+      "copy": "cobbled_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "polished_gloomslate",
+      "constant": "POLISHED_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"polished_gloomslate\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "polished_gloomslate_stairs",
+      "constant": "POLISHED_GLOOMSLATE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"polished_gloomslate_stairs\", new StairBlock(POLISHED_GLOOMSLATE.defaultBlockState(), BlockBehaviour.Properties.copy(POLISHED_GLOOMSLATE)))",
+      "copy": "polished_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "polished_gloomslate_slab",
+      "constant": "POLISHED_GLOOMSLATE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"polished_gloomslate_slab\", new SlabBlock(BlockBehaviour.Properties.copy(POLISHED_GLOOMSLATE)))",
+      "copy": "polished_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "polished_gloomslate_wall",
+      "constant": "POLISHED_GLOOMSLATE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"polished_gloomslate_wall\", new WallBlock(BlockBehaviour.Properties.copy(POLISHED_GLOOMSLATE)))",
+      "copy": "polished_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_bricks",
+      "constant": "GLOOMSLATE_BRICKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"gloomslate_bricks\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_brick_stairs",
+      "constant": "GLOOMSLATE_BRICK_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"gloomslate_brick_stairs\", new StairBlock(GLOOMSLATE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(GLOOMSLATE_BRICKS)))",
+      "copy": "gloomslate_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_brick_slab",
+      "constant": "GLOOMSLATE_BRICK_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"gloomslate_brick_slab\", new SlabBlock(BlockBehaviour.Properties.copy(GLOOMSLATE_BRICKS)))",
+      "copy": "gloomslate_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_brick_wall",
+      "constant": "GLOOMSLATE_BRICK_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"gloomslate_brick_wall\", new WallBlock(BlockBehaviour.Properties.copy(GLOOMSLATE_BRICKS)))",
+      "copy": "gloomslate_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_tiles",
+      "constant": "GLOOMSLATE_TILES",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"gloomslate_tiles\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_tile_stairs",
+      "constant": "GLOOMSLATE_TILE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"gloomslate_tile_stairs\", new StairBlock(GLOOMSLATE_TILES.defaultBlockState(), BlockBehaviour.Properties.copy(GLOOMSLATE_TILES)))",
+      "copy": "gloomslate_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_tile_slab",
+      "constant": "GLOOMSLATE_TILE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"gloomslate_tile_slab\", new SlabBlock(BlockBehaviour.Properties.copy(GLOOMSLATE_TILES)))",
+      "copy": "gloomslate_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "gloomslate_tile_wall",
+      "constant": "GLOOMSLATE_TILE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"gloomslate_tile_wall\", new WallBlock(BlockBehaviour.Properties.copy(GLOOMSLATE_TILES)))",
+      "copy": "gloomslate_tiles",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "smooth_gloomslate",
+      "constant": "SMOOTH_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"smooth_gloomslate\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "smooth_gloomslate_stairs",
+      "constant": "SMOOTH_GLOOMSLATE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"smooth_gloomslate_stairs\", new StairBlock(SMOOTH_GLOOMSLATE.defaultBlockState(), BlockBehaviour.Properties.copy(SMOOTH_GLOOMSLATE)))",
+      "copy": "smooth_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "smooth_gloomslate_slab",
+      "constant": "SMOOTH_GLOOMSLATE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"smooth_gloomslate_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SMOOTH_GLOOMSLATE)))",
+      "copy": "smooth_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "smooth_gloomslate_wall",
+      "constant": "SMOOTH_GLOOMSLATE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"smooth_gloomslate_wall\", new WallBlock(BlockBehaviour.Properties.copy(SMOOTH_GLOOMSLATE)))",
+      "copy": "smooth_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cut_gloomslate",
+      "constant": "CUT_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"cut_gloomslate\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "cut_gloomslate_stairs",
+      "constant": "CUT_GLOOMSLATE_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"cut_gloomslate_stairs\", new StairBlock(CUT_GLOOMSLATE.defaultBlockState(), BlockBehaviour.Properties.copy(CUT_GLOOMSLATE)))",
+      "copy": "cut_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "cut_gloomslate_slab",
+      "constant": "CUT_GLOOMSLATE_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"cut_gloomslate_slab\", new SlabBlock(BlockBehaviour.Properties.copy(CUT_GLOOMSLATE)))",
+      "copy": "cut_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "cut_gloomslate_wall",
+      "constant": "CUT_GLOOMSLATE_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"cut_gloomslate_wall\", new WallBlock(BlockBehaviour.Properties.copy(CUT_GLOOMSLATE)))",
+      "copy": "cut_gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "chiseled_gloomslate",
+      "constant": "CHISELED_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"chiseled_gloomslate\", new Block(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_barrier",
+      "constant": "GLOOMSLATE_BARRIER",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"gloomslate_barrier\", new Block(BlockBehaviour.Properties.copy(Blocks.GLASS).strength(-1, 3600000.0f).mapColor(MapColor.TERRACOTTA_BROWN).requiresCorrectToolForDrops()))",
+      "copy": "glass",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fragile_gloomslate_bricks",
+      "constant": "FRAGILE_GLOOMSLATE_BRICKS",
+      "base": "FragileBlock",
+      "item": true,
+      "source": "register(\"fragile_gloomslate_bricks\", new FragileBlock(BlockBehaviour.Properties.copy(GLOOMSLATE_BRICKS).noLootTable().instabreak()))",
+      "copy": "gloomslate_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_lock",
+      "constant": "GLOOMSLATE_LOCK",
+      "base": "LockBlock",
+      "item": true,
+      "source": "register(\"gloomslate_lock\", new LockBlock(LockBlock.KeyType.LARGE, BlockBehaviour.Properties.copy(GLOOMSLATE_BRICKS).strength(-1, 3600000.0f).noLootTable()))",
+      "copy": "gloomslate_bricks",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fortified_cut_gloomslate",
+      "constant": "FORTIFIED_CUT_GLOOMSLATE",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"fortified_cut_gloomslate\", new Block(BlockBehaviour.Properties.copy(CUT_GLOOMSLATE).strength(-1, 3600000.0f).lightLevel(state -> 3).requiresCorrectToolForDrops()))",
+      "copy": "cut_gloomslate",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "light": 3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime",
+      "constant": "SCULK_GRIME",
+      "base": "MudBlock",
+      "item": true,
+      "source": "register(\"sculk_grime\", new MudBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).strength(0.6f).mapColor(MapColor.COLOR_CYAN)))",
+      "copy": "sculk",
+      "hardness": 0.6,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime_bricks",
+      "constant": "SCULK_GRIME_BRICKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_grime_bricks\", new Block(BlockBehaviour.Properties.copy(Blocks.STONE_BRICKS).mapColor(MapColor.TERRACOTTA_GREEN)))",
+      "copy": "stone_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime_brick_slab",
+      "constant": "SCULK_GRIME_BRICK_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_brick_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS)))",
+      "copy": "sculk_grime_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_grime_brick_stairs",
+      "constant": "SCULK_GRIME_BRICK_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_brick_stairs\", new StairBlock(SCULK_GRIME_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS)))",
+      "copy": "sculk_grime_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_grime_brick_wall",
+      "constant": "SCULK_GRIME_BRICK_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_brick_wall\", new WallBlock(BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS)))",
+      "copy": "sculk_grime_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fragile_sculk_grime_bricks",
+      "constant": "FRAGILE_SCULK_GRIME_BRICKS",
+      "base": "FragileBlock",
+      "item": true,
+      "source": "register(\"fragile_sculk_grime_bricks\", new FragileBlock(BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS).noLootTable().instabreak()))",
+      "copy": "sculk_grime_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime_lock",
+      "constant": "SCULK_GRIME_LOCK",
+      "base": "LockBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_lock\", new LockBlock(LockBlock.KeyType.SMALL, BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS).strength(-1, 3600000.0f).noLootTable()))",
+      "copy": "sculk_grime_bricks",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fortified_sculk_grime_bricks",
+      "constant": "FORTIFIED_SCULK_GRIME_BRICKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"fortified_sculk_grime_bricks\", new Block(BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS).strength(-1, 3600000.0f).lightLevel(state -> 3).requiresCorrectToolForDrops()))",
+      "copy": "sculk_grime_bricks",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "light": 3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_soil",
+      "constant": "ECHO_SOIL",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"echo_soil\", new Block(BlockBehaviour.Properties.copy(Blocks.SCULK).strength(0.3f).mapColor(MapColor.COLOR_PURPLE)))",
+      "copy": "sculk",
+      "hardness": 0.3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "echo_farmland",
+      "constant": "ECHO_FARMLAND",
+      "base": "EchoFarmlandBlock",
+      "item": true,
+      "source": "register(\"echo_farmland\", new EchoFarmlandBlock(BlockBehaviour.Properties.copy(ECHO_SOIL).strength(0.3f).mapColor(MapColor.COLOR_PURPLE)))",
+      "copy": "echo_soil",
+      "hardness": 0.3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomy_sculk",
+      "constant": "GLOOMY_SCULK",
+      "base": "GloomySculkBlock",
+      "item": true,
+      "source": "register(\"gloomy_sculk\", new GloomySculkBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).strength(0.3f)))",
+      "copy": "sculk",
+      "hardness": 0.3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomy_geyser",
+      "constant": "GLOOMY_GEYSER",
+      "base": "GeyserBlock",
+      "item": true,
+      "source": "register(\"gloomy_geyser\", new GeyserBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).lightLevel(state -> 9)))",
+      "copy": "sculk",
+      "light": 9,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "crystallized_amber",
+      "constant": "CRYSTALLIZED_AMBER",
+      "base": "CrystallizedAmberBlock",
+      "item": true,
+      "source": "register(\"crystallized_amber\", new CrystallizedAmberBlock(BlockBehaviour.Properties.of().strength(0.3f, 3f).lightLevel(state -> 1).sound(SoundType.GLASS).mapColor(MapColor.COLOR_ORANGE).noOcclusion()))",
+      "hardness": 0.3,
+      "resistance": 3.0,
+      "light": 1,
+      "sound": "GLASS",
+      "no_collision": false,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "smooth_crystallized_amber",
+      "constant": "SMOOTH_CRYSTALLIZED_AMBER",
+      "base": "CrystallizedAmberBlock",
+      "item": true,
+      "source": "register(\"smooth_crystallized_amber\", new CrystallizedAmberBlock(BlockBehaviour.Properties.of().strength(0.3f, 3f).lightLevel(state -> 1).sound(SoundType.GLASS).mapColor(MapColor.COLOR_ORANGE).noOcclusion()))",
+      "hardness": 0.3,
+      "resistance": 3.0,
+      "light": 1,
+      "sound": "GLASS",
+      "no_collision": false,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_gleam",
+      "constant": "SCULK_GLEAM",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_gleam\", new Block(BlockBehaviour.Properties.copy(Blocks.SCULK).lightLevel(state -> 10).mapColor(MapColor.SAND)))",
+      "copy": "sculk",
+      "light": 10,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_coal_ore",
+      "constant": "SCULK_STONE_COAL_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_coal_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE), UniformInt.of(1, 4)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_iron_ore",
+      "constant": "SCULK_STONE_IRON_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_iron_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_copper_ore",
+      "constant": "SCULK_STONE_COPPER_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_copper_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_gold_ore",
+      "constant": "SCULK_STONE_GOLD_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_gold_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_redstone_ore",
+      "constant": "SCULK_STONE_REDSTONE_ORE",
+      "base": "RedStoneOreBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_redstone_ore\", new RedStoneOreBlock(BlockBehaviour.Properties.copy(SCULK_STONE).randomTicks().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 9 : 0)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_emerald_ore",
+      "constant": "SCULK_STONE_EMERALD_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_emerald_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE), UniformInt.of(5, 10)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_lapis_ore",
+      "constant": "SCULK_STONE_LAPIS_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_lapis_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE), UniformInt.of(4, 8)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_diamond_ore",
+      "constant": "SCULK_STONE_DIAMOND_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_diamond_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE), UniformInt.of(5, 10)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_stone_lead_ore",
+      "constant": "SCULK_STONE_LEAD_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"sculk_stone_lead_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(SCULK_STONE)))",
+      "copy": "sculk_stone",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_coal_ore",
+      "constant": "GLOOMSLATE_COAL_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_coal_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE), UniformInt.of(1, 4)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_iron_ore",
+      "constant": "GLOOMSLATE_IRON_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_iron_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_copper_ore",
+      "constant": "GLOOMSLATE_COPPER_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_copper_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_gold_ore",
+      "constant": "GLOOMSLATE_GOLD_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_gold_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_redstone_ore",
+      "constant": "GLOOMSLATE_REDSTONE_ORE",
+      "base": "RedStoneOreBlock",
+      "item": true,
+      "source": "register(\"gloomslate_redstone_ore\", new RedStoneOreBlock(BlockBehaviour.Properties.copy(GLOOMSLATE).randomTicks().lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 9 : 0)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_emerald_ore",
+      "constant": "GLOOMSLATE_EMERALD_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_emerald_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE), UniformInt.of(5, 10)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_lapis_ore",
+      "constant": "GLOOMSLATE_LAPIS_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_lapis_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE), UniformInt.of(4, 8)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomslate_diamond_ore",
+      "constant": "GLOOMSLATE_DIAMOND_ORE",
+      "base": "DropExperienceBlock",
+      "item": true,
+      "source": "register(\"gloomslate_diamond_ore\", new DropExperienceBlock(BlockBehaviour.Properties.copy(GLOOMSLATE), UniformInt.of(5, 10)))",
+      "copy": "gloomslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "raw_lead_block",
+      "constant": "RAW_LEAD_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"raw_lead_block\", new Block(BlockBehaviour.Properties.copy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN)))",
+      "copy": "raw_iron_block",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "lead_block",
+      "constant": "LEAD_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"lead_block\", new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).mapColor(MapColor.TERRACOTTA_CYAN)))",
+      "copy": "iron_block",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "glowing_flowers",
+      "constant": "GLOWING_FLOWERS",
+      "base": "BloomingFlowersBlock",
+      "item": true,
+      "source": "register(\"glowing_flowers\", new BloomingFlowersBlock(BlockBehaviour.Properties.copy(Blocks.PINK_PETALS).lightLevel(state -> 9)))",
+      "copy": "pink_petals",
+      "light": 9,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ]
+      }
+    },
+    {
+      "id": "glowing_grass",
+      "constant": "GLOWING_GRASS",
+      "base": "GlowingGrassBlock",
+      "item": true,
+      "source": "register(\"glowing_grass\", new GlowingGrassBlock(BlockBehaviour.Properties.copy(Blocks.GRASS).lightLevel(state -> 11)))",
+      "copy": "grass",
+      "light": 11,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomy_grass",
+      "constant": "GLOOMY_GRASS",
+      "base": "GloomyGrassBlock",
+      "item": true,
+      "source": "register(\"gloomy_grass\", new GloomyGrassBlock(BlockBehaviour.Properties.copy(Blocks.GRASS).lightLevel(state -> 1)))",
+      "copy": "grass",
+      "light": 1,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "gloomy_cactus",
+      "constant": "GLOOMY_CACTUS",
+      "base": "GloomyCactusBlock",
+      "item": true,
+      "source": "register(\"gloomy_cactus\", new GloomyCactusBlock(BlockBehaviour.Properties.of().strength(0.5f).lightLevel(state -> 6).sound(SoundType.WOOL).mapColor(MapColor.COLOR_ORANGE)))",
+      "hardness": 0.5,
+      "light": 6,
+      "sound": "WOOL",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_tendrils",
+      "constant": "SCULK_TENDRILS",
+      "base": "SculkTendrilsBlock",
+      "item": true,
+      "source": "register(\"sculk_tendrils\", new SculkTendrilsBlock(BlockBehaviour.Properties.of().sound(SoundType.SCULK).randomTicks().noCollission().instabreak()))",
+      "sound": "SCULK",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_tendrils_plant",
+      "constant": "SCULK_TENDRILS_PLANT",
+      "base": "SculkTendrilsPlantBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_tendrils_plant\", new SculkTendrilsPlantBlock(BlockBehaviour.Properties.of().sound(SoundType.SCULK).noCollission().instabreak()))",
+      "sound": "SCULK",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_vines",
+      "constant": "SCULK_VINES",
+      "base": "SculkVinesBlock",
+      "item": true,
+      "source": "register(\"sculk_vines\", new SculkVinesBlock(BlockBehaviour.Properties.of().sound(SoundType.SCULK).noCollission().instabreak().randomTicks()))",
+      "sound": "SCULK",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_vines_plant",
+      "constant": "SCULK_VINES_PLANT",
+      "base": "SculkVinesPlantBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_vines_plant\", new SculkVinesPlantBlock(BlockBehaviour.Properties.of().sound(SoundType.SCULK).noCollission().instabreak()))",
+      "sound": "SCULK",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "glowing_roots",
+      "constant": "GLOWING_ROOTS",
+      "base": "GlowingRootsBlock",
+      "item": true,
+      "source": "register(\"glowing_roots\", new GlowingRootsBlock(BlockBehaviour.Properties.of().sound(SoundType.CAVE_VINES).randomTicks().noCollission().instabreak().mapColor(MapColor.COLOR_LIGHT_BLUE)))",
+      "sound": "CAVE_VINES",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "glowing_roots_plant",
+      "constant": "GLOWING_ROOTS_PLANT",
+      "base": "GlowingRootsPlantBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"glowing_roots_plant\", new GlowingRootsPlantBlock(BlockBehaviour.Properties.of().sound(SoundType.CAVE_VINES).noCollission().instabreak().mapColor(MapColor.COLOR_LIGHT_BLUE)))",
+      "sound": "CAVE_VINES",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "glowing_vines",
+      "constant": "GLOWING_VINES",
+      "base": "GlowingVinesBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"glowing_vines\", new GlowingVinesBlock(BlockBehaviour.Properties.of().sound(SoundType.CAVE_VINES).randomTicks().noCollission().instabreak().mapColor(MapColor.COLOR_LIGHT_BLUE).noLootTable()))",
+      "sound": "CAVE_VINES",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "glowing_vines_plant",
+      "constant": "GLOWING_VINES_PLANT",
+      "base": "GlowingVinesPlantBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"glowing_vines_plant\", new GlowingVinesPlantBlock(BlockBehaviour.Properties.of().sound(SoundType.CAVE_VINES).lightLevel(state -> state.getValue(GlowingVinesPlantBlock.BERRIES) ? 14 : 0).noCollission().instabreak().mapColor(MapColor.COLOR_LIGHT_BLUE)))",
+      "sound": "CAVE_VINES",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {
+        "berries": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "ice_lily",
+      "constant": "ICE_LILY",
+      "base": "IceLilyBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"ice_lily\", new IceLilyBlock(BlockBehaviour.Properties.of().lightLevel(state -> 7).sound(SoundType.LILY_PAD).noOcclusion().instabreak().mapColor(MapColor.COLOR_LIGHT_BLUE).pushReaction(PushReaction.DESTROY)))",
+      "light": 7,
+      "sound": "LILY_PAD",
+      "no_collision": false,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {
+        "has_flower": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "lily_flower",
+      "constant": "LILY_FLOWER",
+      "base": "LilyFlowerBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"lily_flower\", new LilyFlowerBlock(MobEffects.GLOWING, 6, BlockBehaviour.Properties.of().lightLevel(state -> 7).noCollission().instabreak().sound(SoundType.GRASS).mapColor(MapColor.PLANT).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY)))",
+      "light": 7,
+      "sound": "GRASS",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "ancient_vase",
+      "constant": "ANCIENT_VASE",
+      "base": "AncientVaseBlock",
+      "item": true,
+      "source": "register(\"ancient_vase\", new AncientVaseBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE).strength(2f, 6f).sound(DDSounds.VASE)))",
+      "copy": "deepslate",
+      "hardness": 2.0,
+      "resistance": 6.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "infested_sculk",
+      "constant": "INFESTED_SCULK",
+      "base": "InfestedSculkBlock",
+      "item": true,
+      "source": "register(\"infested_sculk\", new InfestedSculkBlock(Blocks.SCULK, BlockBehaviour.Properties.copy(Blocks.SCULK)))",
+      "copy": "sculk",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_jaw",
+      "constant": "SCULK_JAW",
+      "base": "SculkJawBlock",
+      "item": true,
+      "source": "register(\"sculk_jaw\", new SculkJawBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).randomTicks()))",
+      "copy": "sculk",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "biting": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "soundproof_glass",
+      "constant": "SOUNDPROOF_GLASS",
+      "base": "HalfTransparentBlock",
+      "item": true,
+      "source": "register(\"soundproof_glass\", new HalfTransparentBlock(BlockBehaviour.Properties.copy(Blocks.TINTED_GLASS)))",
+      "copy": "tinted_glass",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_lamp",
+      "constant": "SCULK_LAMP",
+      "base": "SculkLampBlock",
+      "item": true,
+      "source": "register(\"sculk_lamp\", new SculkLampBlock(BlockBehaviour.Properties.copy(SCULK_GLEAM).strength(-1, 3600000.0f).lightLevel(Blocks.litBlockEmission(15)).pushReaction(PushReaction.BLOCK)))",
+      "copy": "sculk_gleam",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "lit": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "protected_sculk_gleam",
+      "constant": "PROTECTED_SCULK_GLEAM",
+      "base": "HalfTransparentBlock",
+      "item": true,
+      "source": "register(\"protected_sculk_gleam\", new HalfTransparentBlock(BlockBehaviour.Properties.copy(SCULK_GLEAM).lightLevel(state -> 15).strength(-1, 3600000.0f).pushReaction(PushReaction.BLOCK)))",
+      "copy": "sculk_gleam",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "light": 15,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "protected_sculk_grime_glass",
+      "constant": "PROTECTED_SCULK_GRIME_GLASS",
+      "base": "HalfTransparentBlock",
+      "item": true,
+      "source": "register(\"protected_sculk_grime_glass\", new HalfTransparentBlock(BlockBehaviour.Properties.copy(Blocks.GLASS).strength(-1, 3600000.0f).pushReaction(PushReaction.BLOCK).mapColor(MapColor.COLOR_CYAN)))",
+      "copy": "glass",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime_glass",
+      "constant": "SCULK_GRIME_GLASS",
+      "base": "HalfTransparentBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_glass\", new HalfTransparentBlock(BlockBehaviour.Properties.copy(Blocks.GLASS).mapColor(MapColor.COLOR_CYAN).strength(0.3f)))",
+      "copy": "glass",
+      "hardness": 0.3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_grime_glass_pane",
+      "constant": "SCULK_GRIME_GLASS_PANE",
+      "base": "IronBarsBlock",
+      "item": true,
+      "source": "register(\"sculk_grime_glass_pane\", new IronBarsBlock(BlockBehaviour.Properties.copy(Blocks.GLASS_PANE).mapColor(MapColor.COLOR_CYAN).strength(0.3f)))",
+      "copy": "glass_pane",
+      "hardness": 0.3,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "return_statue",
+      "constant": "RETURN_STATUE",
+      "base": "ReturnStatueBlock",
+      "item": true,
+      "source": "register(\"return_statue\", new ReturnStatueBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE).strength(-1, 3600000.0f).forceSolidOn().noLootTable().pushReaction(PushReaction.BLOCK).isSuffocating(Blocks::never)))",
+      "copy": "deepslate",
+      "hardness": -1.0,
+      "resistance": 3600000.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "half": [
+          "lower",
+          "upper"
+        ]
+      }
+    },
+    {
+      "id": "sculk_tissue",
+      "constant": "SCULK_TISSUE",
+      "base": "SculkTissueBlock",
+      "item": true,
+      "source": "register(\"sculk_tissue\", new SculkTissueBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).strength(0.5f)))",
+      "copy": "sculk",
+      "hardness": 0.5,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_tissue_bricks",
+      "constant": "SCULK_TISSUE_BRICKS",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_tissue_bricks\", new Block(BlockBehaviour.Properties.copy(SCULK_GRIME_BRICKS)))",
+      "copy": "sculk_grime_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_tissue_brick_stairs",
+      "constant": "SCULK_TISSUE_BRICK_STAIRS",
+      "base": "StairBlock",
+      "item": true,
+      "source": "register(\"sculk_tissue_brick_stairs\", new StairBlock(SCULK_TISSUE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.copy(SCULK_TISSUE_BRICKS)))",
+      "copy": "sculk_tissue_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "half": [
+          "bottom",
+          "top"
+        ],
+        "shape": [
+          "inner_left",
+          "inner_right",
+          "outer_left",
+          "outer_right",
+          "straight"
+        ]
+      }
+    },
+    {
+      "id": "sculk_tissue_brick_slab",
+      "constant": "SCULK_TISSUE_BRICK_SLAB",
+      "base": "SlabBlock",
+      "item": true,
+      "source": "register(\"sculk_tissue_brick_slab\", new SlabBlock(BlockBehaviour.Properties.copy(SCULK_TISSUE_BRICKS)))",
+      "copy": "sculk_tissue_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "type": [
+          "bottom",
+          "double",
+          "top"
+        ]
+      }
+    },
+    {
+      "id": "sculk_tissue_brick_wall",
+      "constant": "SCULK_TISSUE_BRICK_WALL",
+      "base": "WallBlock",
+      "item": true,
+      "source": "register(\"sculk_tissue_brick_wall\", new WallBlock(BlockBehaviour.Properties.copy(SCULK_TISSUE_BRICKS)))",
+      "copy": "sculk_tissue_bricks",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "dark_fountain",
+      "constant": "DARK_FOUNTAIN",
+      "base": "DarkFountainBlock",
+      "item": true,
+      "source": "register(\"dark_fountain\", new DarkFountainBlock(BlockBehaviour.Properties.copy(Blocks.SCULK).strength(0.5f)))",
+      "copy": "sculk",
+      "hardness": 0.5,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "shadow_crystal_block",
+      "constant": "SHADOW_CRYSTAL_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"shadow_crystal_block\", new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK)))",
+      "copy": "amethyst_block",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "toxic_air",
+      "constant": "TOXIC_AIR",
+      "base": "ToxicAirBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"toxic_air\", new ToxicAirBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).noCollission().randomTicks().noLootTable().pushReaction(PushReaction.DESTROY).sound(SoundType.EMPTY)))",
+      "sound": "EMPTY",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_basalt",
+      "constant": "SCULK_BASALT",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"sculk_basalt\", new Block(BlockBehaviour.Properties.copy(Blocks.BASALT).mapColor(MapColor.COLOR_BLACK)))",
+      "copy": "basalt",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "acid",
+      "constant": "ACID",
+      "base": "AcidLiquidBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"acid\", new AcidLiquidBlock(DDFluids.ACID, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).replaceable().noCollission().randomTicks().strength(100.0f).lightLevel(blockState -> 15).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY)))",
+      "hardness": 100.0,
+      "light": 15,
+      "sound": "EMPTY",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fizz_block",
+      "constant": "FIZZ_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"fizz_block\", new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).requiresCorrectToolForDrops().strength(5.0f, 6.0f).sound(SoundType.METAL)))",
+      "hardness": 5.0,
+      "resistance": 6.0,
+      "sound": "METAL",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "radioactive_block",
+      "constant": "RADIOACTIVE_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"radioactive_block\", new Block(BlockBehaviour.Properties.copy(LEAD_BLOCK).mapColor(MapColor.COLOR_LIGHT_GREEN)))",
+      "copy": "lead_block",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "red_crystal_block",
+      "constant": "RED_CRYSTAL_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"red_crystal_block\", new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK).lightLevel(state -> 8)))",
+      "copy": "amethyst_block",
+      "light": 8,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "green_crystal_block",
+      "constant": "GREEN_CRYSTAL_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"green_crystal_block\", new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK).lightLevel(state -> 8)))",
+      "copy": "amethyst_block",
+      "light": 8,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "blue_crystal_block",
+      "constant": "BLUE_CRYSTAL_BLOCK",
+      "base": "Block",
+      "item": true,
+      "source": "register(\"blue_crystal_block\", new Block(BlockBehaviour.Properties.copy(Blocks.AMETHYST_BLOCK).lightLevel(state -> 8)))",
+      "copy": "amethyst_block",
+      "light": 8,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_fire",
+      "constant": "SCULK_FIRE",
+      "base": "SculkFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_fire\", new SculkFireBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_FIRE).mapColor(MapColor.COLOR_CYAN).lightLevel(blockState -> 15)))",
+      "copy": "soul_fire",
+      "light": 15,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_torch",
+      "constant": "SCULK_TORCH",
+      "base": "TorchBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_torch\", new TorchBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_TORCH).lightLevel(blockState -> 15), DDParticleTypes.SCULK_FIRE_FLAME))",
+      "copy": "soul_torch",
+      "light": 15,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_wall_torch",
+      "constant": "SCULK_WALL_TORCH",
+      "base": "WallTorchBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"sculk_wall_torch\", new WallTorchBlock(BlockBehaviour.Properties.copy(SCULK_TORCH).dropsLike(SCULK_TORCH), DDParticleTypes.SCULK_FIRE_FLAME))",
+      "copy": "sculk_torch",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ]
+      }
+    },
+    {
+      "id": "sculk_campfire",
+      "constant": "SCULK_CAMPFIRE",
+      "base": "CampfireBlock",
+      "item": true,
+      "source": "register(\"sculk_campfire\", new CampfireBlock(false, 2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE).lightLevel(Blocks.litBlockEmission(15))) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {\n            return new DDCampfireBlockEntity(pos, state);\n        }\n\n        @Override\n        @Nullable\n        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> blockEntityType) {\n            if (level.isClientSide()) {\n                if (blockState.getValue(LIT)) {\n                    return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::particleTick);\n                }\n            } else {\n                if (blockState.getValue(LIT)) {\n                    return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::cookTick);\n                }\n                return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::cooldownTick);\n            }\n            return null;\n        }\n    })",
+      "copy": "soul_campfire",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "facing": [
+          "east",
+          "north",
+          "south",
+          "west"
+        ],
+        "lit": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "sculk_lantern",
+      "constant": "SCULK_LANTERN",
+      "base": "LanternBlock",
+      "item": true,
+      "source": "register(\"sculk_lantern\", new LanternBlock(BlockBehaviour.Properties.copy(Blocks.SOUL_LANTERN).lightLevel(blockState -> 15)))",
+      "copy": "soul_lantern",
+      "light": 15,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {
+        "hanging": [
+          "false",
+          "true"
+        ]
+      }
+    },
+    {
+      "id": "patience_soul_fire",
+      "constant": "PATIENCE_SOUL_FIRE",
+      "base": "DDSoulFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"patience_soul_fire\", new DDSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY), () -> DDItems.PATIENCE_SOUL.getDefaultInstance()))",
+      "light": 15,
+      "sound": "WOOL",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "fortitude_soul_fire",
+      "constant": "FORTITUDE_SOUL_FIRE",
+      "base": "DDSoulFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"fortitude_soul_fire\", new DDSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY), () -> DDItems.FORTITUDE_SOUL.getDefaultInstance()))",
+      "light": 15,
+      "sound": "WOOL",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "corruption_soul_fire",
+      "constant": "CORRUPTION_SOUL_FIRE",
+      "base": "DDSoulFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"corruption_soul_fire\", new DDSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY), () -> DDItems.CORRUPTION_SOUL.getDefaultInstance()))",
+      "light": 15,
+      "sound": "WOOL",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "purity_soul_fire",
+      "constant": "PURITY_SOUL_FIRE",
+      "base": "DDSoulFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"purity_soul_fire\", new DDSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY), () -> DDItems.PURITY_SOUL.getDefaultInstance()))",
+      "light": 15,
+      "sound": "WOOL",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "virtue_soul_fire",
+      "constant": "VIRTUE_SOUL_FIRE",
+      "base": "DDSoulFireBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"virtue_soul_fire\", new DDSoulFireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).noCollission().instabreak().lightLevel(blockState -> 15).sound(SoundType.WOOL).pushReaction(PushReaction.DESTROY), () -> DDItems.VIRTUE_SOUL.getDefaultInstance()))",
+      "light": 15,
+      "sound": "WOOL",
+      "no_collision": true,
+      "transparent": true,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "dead_mans_chest",
+      "constant": "DEAD_MANS_CHEST",
+      "base": "DeadMansChestBlock",
+      "item": true,
+      "source": "register(\"dead_mans_chest\", new DeadMansChestBlock(BlockBehaviour.Properties.copy(Blocks.POLISHED_DEEPSLATE)))",
+      "copy": "polished_deepslate",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "sculk_altar",
+      "constant": "SCULK_ALTAR",
+      "base": "SculkAltarBlock",
+      "item": true,
+      "source": "register(\"sculk_altar\", new SculkAltarBlock(BlockBehaviour.Properties.copy(Blocks.ENCHANTING_TABLE).explosionResistance(1200.0f)))",
+      "copy": "enchanting_table",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "shattered_head",
+      "constant": "SHATTERED_HEAD",
+      "base": "ShatteredHeadBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"shattered_head\", new ShatteredHeadBlock(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.CUSTOM_HEAD).strength(1.0f).pushReaction(PushReaction.DESTROY)))",
+      "hardness": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    },
+    {
+      "id": "shattered_wall_head",
+      "constant": "SHATTERED_WALL_HEAD",
+      "base": "ShatteredWallHeadBlock",
+      "item": false,
+      "source": "registerWithoutItem(\"shattered_wall_head\", new ShatteredWallHeadBlock(BlockBehaviour.Properties.of().strength(1.0f).dropsLike(SHATTERED_HEAD).pushReaction(PushReaction.DESTROY)))",
+      "hardness": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false,
+      "properties": {}
+    }
+  ],
+  "items": [
+    {
+      "id": "grime_ball",
+      "constant": "GRIME_BALL",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"grime_ball\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "grime_brick",
+      "constant": "GRIME_BRICK",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"grime_brick\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "soul_elytra",
+      "constant": "SOUL_ELYTRA",
+      "base": "SoulElytraItem",
+      "item": true,
+      "source": "register(\"soul_elytra\", new SoulElytraItem(new Item.Properties().durability(956).rarity(Rarity.UNCOMMON)))",
+      "durability": 956.0,
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "echo_boat",
+      "constant": "ECHO_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"echo_boat\", new DDBoatItem(false, new Item.Properties().stacksTo(1), DDBoat.Type.ECHO))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "echo_chest_boat",
+      "constant": "ECHO_CHEST_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"echo_chest_boat\", new DDBoatItem(true, new Item.Properties().stacksTo(1), DDBoat.Type.ECHO))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bloom_boat",
+      "constant": "BLOOM_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"bloom_boat\", new DDBoatItem(false, new Item.Properties().stacksTo(1), DDBoat.Type.BLOOM))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bloom_chest_boat",
+      "constant": "BLOOM_CHEST_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"bloom_chest_boat\", new DDBoatItem(true, new Item.Properties().stacksTo(1), DDBoat.Type.BLOOM))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_spruce_boat",
+      "constant": "SCULK_SPRUCE_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"sculk_spruce_boat\", new DDBoatItem(false, new Item.Properties().stacksTo(1), DDBoat.Type.SCULK_SPRUCE))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_spruce_chest_boat",
+      "constant": "SCULK_SPRUCE_CHEST_BOAT",
+      "base": "DDBoatItem",
+      "item": true,
+      "source": "register(\"sculk_spruce_chest_boat\", new DDBoatItem(true, new Item.Properties().stacksTo(1), DDBoat.Type.SCULK_SPRUCE))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "ice_lily",
+      "constant": "ICE_LILY",
+      "base": "IceLilyItem",
+      "item": true,
+      "source": "register(\"ice_lily\", new IceLilyItem(DDBlocks.ICE_LILY, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lily_flower",
+      "constant": "LILY_FLOWER",
+      "base": "LilyFlowerItem",
+      "item": true,
+      "source": "register(\"lily_flower\", new LilyFlowerItem(DDBlocks.LILY_FLOWER, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_bone",
+      "constant": "SCULK_BONE",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"sculk_bone\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_bone_shard",
+      "constant": "SCULK_BONE_SHARD",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"sculk_bone_shard\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "otherside_fire_striker",
+      "constant": "OTHERSIDE_FIRE_STRIKER",
+      "base": "OthersideFireStrikerItem",
+      "item": true,
+      "source": "register(\"otherside_fire_striker\", new OthersideFireStrikerItem(new Item.Properties().durability(64)))",
+      "durability": 64.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "soul_dust",
+      "constant": "SOUL_DUST",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"soul_dust\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "soul_crystal",
+      "constant": "SOUL_CRYSTAL",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"soul_crystal\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "heart_of_the_deep",
+      "constant": "HEART_OF_THE_DEEP",
+      "base": "HeartOfTheDeepItem",
+      "item": true,
+      "source": "register(\"heart_of_the_deep\", new HeartOfTheDeepItem(new Item.Properties().rarity(Rarity.RARE).fireResistant().stacksTo(1)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_carapace",
+      "constant": "WARDEN_CARAPACE",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"warden_carapace\", new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "reinforced_echo_shard",
+      "constant": "REINFORCED_ECHO_SHARD",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"reinforced_echo_shard\", new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium",
+      "constant": "RESONARIUM",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"resonarium\", new Item(new Item.Properties().fireResistant()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_plate",
+      "constant": "RESONARIUM_PLATE",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"resonarium_plate\", new Item(new Item.Properties().fireResistant()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "raw_lead",
+      "constant": "RAW_LEAD",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"raw_lead\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_ingot",
+      "constant": "LEAD_INGOT",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"lead_ingot\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_ingot",
+      "constant": "RADIOACTIVE_INGOT",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"radioactive_ingot\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "warden_upgrade_smithing_template",
+      "constant": "WARDEN_UPGRADE_SMITHING_TEMPLATE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"warden_upgrade_smithing_template\", createWardenUpgradeSmithingTemplate())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "guardian_upgrade_smithing_template",
+      "constant": "GUARDIAN_UPGRADE_SMITHING_TEMPLATE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"guardian_upgrade_smithing_template\", createGuardianUpgradeSmithingTemplate())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "royal_scepter",
+      "constant": "ROYAL_SCEPTER",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"royal_scepter\", new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "patience_soul",
+      "constant": "PATIENCE_SOUL",
+      "base": "PatienceSoulItem",
+      "item": true,
+      "source": "register(\"patience_soul\", new PatienceSoulItem(DDBlocks.PATIENCE_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.PATIENCE_SOUL))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "fortitude_soul",
+      "constant": "FORTITUDE_SOUL",
+      "base": "FortitudeSoulItem",
+      "item": true,
+      "source": "register(\"fortitude_soul\", new FortitudeSoulItem(DDBlocks.FORTITUDE_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.FORTITUDE_SOUL))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "corruption_soul",
+      "constant": "CORRUPTION_SOUL",
+      "base": "CorruptionSoulItem",
+      "item": true,
+      "source": "register(\"corruption_soul\", new CorruptionSoulItem(DDBlocks.CORRUPTION_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.CORRUPTION_SOUL))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "purity_soul",
+      "constant": "PURITY_SOUL",
+      "base": "PuritySoulItem",
+      "item": true,
+      "source": "register(\"purity_soul\", new PuritySoulItem(DDBlocks.PURITY_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.PURITY_SOUL))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "virtue_soul",
+      "constant": "VIRTUE_SOUL",
+      "base": "VirtueSoulItem",
+      "item": true,
+      "source": "register(\"virtue_soul\", new VirtueSoulItem(DDBlocks.VIRTUE_SOUL_FIRE, new Item.Properties().rarity(Rarity.RARE).fireResistant(), DDParticleTypes.VIRTUE_SOUL))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_shovel",
+      "constant": "WARDEN_SHOVEL",
+      "base": "ShovelItem",
+      "item": true,
+      "source": "register(\"warden_shovel\", new ShovelItem(DDTiers.WARDEN, 1.5f, -3, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_pickaxe",
+      "constant": "WARDEN_PICKAXE",
+      "base": "PickaxeItem",
+      "item": true,
+      "source": "register(\"warden_pickaxe\", new PickaxeItem(DDTiers.WARDEN, 1, -2.8f, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_axe",
+      "constant": "WARDEN_AXE",
+      "base": "AxeItem",
+      "item": true,
+      "source": "register(\"warden_axe\", new AxeItem(DDTiers.WARDEN, 5, -3, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_hoe",
+      "constant": "WARDEN_HOE",
+      "base": "HoeItem",
+      "item": true,
+      "source": "register(\"warden_hoe\", new HoeItem(DDTiers.WARDEN, -4, 0, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_sword",
+      "constant": "WARDEN_SWORD",
+      "base": "SwordItem",
+      "item": true,
+      "source": "register(\"warden_sword\", new SwordItem(DDTiers.WARDEN, 3, -2.4f, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_helmet",
+      "constant": "WARDEN_HELMET",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"warden_helmet\", new WardenArmorItem(DDArmorMaterials.WARDEN, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.RARE).fireResistant(), List.of(MobEffects.BLINDNESS, MobEffects.DARKNESS)))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_chestplate",
+      "constant": "WARDEN_CHESTPLATE",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"warden_chestplate\", new WardenArmorItem(DDArmorMaterials.WARDEN, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_leggings",
+      "constant": "WARDEN_LEGGINGS",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"warden_leggings\", new WardenArmorItem(DDArmorMaterials.WARDEN, ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "warden_boots",
+      "constant": "WARDEN_BOOTS",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"warden_boots\", new WardenArmorItem(DDArmorMaterials.WARDEN, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.RARE).fireResistant()))",
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_helmet",
+      "constant": "RESONARIUM_HELMET",
+      "base": "ResonariumArmorItem",
+      "item": true,
+      "source": "register(\"resonarium_helmet\", new ResonariumArmorItem(DDArmorMaterials.RESONARIUM, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_chestplate",
+      "constant": "RESONARIUM_CHESTPLATE",
+      "base": "ResonariumArmorItem",
+      "item": true,
+      "source": "register(\"resonarium_chestplate\", new ResonariumArmorItem(DDArmorMaterials.RESONARIUM, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_leggings",
+      "constant": "RESONARIUM_LEGGINGS",
+      "base": "ResonariumArmorItem",
+      "item": true,
+      "source": "register(\"resonarium_leggings\", new ResonariumArmorItem(DDArmorMaterials.RESONARIUM, ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_boots",
+      "constant": "RESONARIUM_BOOTS",
+      "base": "ResonariumArmorItem",
+      "item": true,
+      "source": "register(\"resonarium_boots\", new ResonariumArmorItem(DDArmorMaterials.RESONARIUM, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_shovel",
+      "constant": "RESONARIUM_SHOVEL",
+      "base": "ShovelItem",
+      "item": true,
+      "source": "register(\"resonarium_shovel\", new ShovelItem(DDTiers.RESONARIUM, 1.5f, -3, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_pickaxe",
+      "constant": "RESONARIUM_PICKAXE",
+      "base": "PickaxeItem",
+      "item": true,
+      "source": "register(\"resonarium_pickaxe\", new PickaxeItem(DDTiers.RESONARIUM, 1, -2.8f, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_axe",
+      "constant": "RESONARIUM_AXE",
+      "base": "AxeItem",
+      "item": true,
+      "source": "register(\"resonarium_axe\", new AxeItem(DDTiers.RESONARIUM, 5, -3, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_hoe",
+      "constant": "RESONARIUM_HOE",
+      "base": "HoeItem",
+      "item": true,
+      "source": "register(\"resonarium_hoe\", new HoeItem(DDTiers.RESONARIUM, -4, 0, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "resonarium_sword",
+      "constant": "RESONARIUM_SWORD",
+      "base": "SwordItem",
+      "item": true,
+      "source": "register(\"resonarium_sword\", new SwordItem(DDTiers.RESONARIUM, 3, -2.4f, new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "lead_helmet",
+      "constant": "LEAD_HELMET",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"lead_helmet\", new ArmorItem(DDArmorMaterials.LEAD, ArmorItem.Type.HELMET, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_chestplate",
+      "constant": "LEAD_CHESTPLATE",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"lead_chestplate\", new ArmorItem(DDArmorMaterials.LEAD, ArmorItem.Type.CHESTPLATE, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_leggings",
+      "constant": "LEAD_LEGGINGS",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"lead_leggings\", new ArmorItem(DDArmorMaterials.LEAD, ArmorItem.Type.LEGGINGS, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_boots",
+      "constant": "LEAD_BOOTS",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"lead_boots\", new ArmorItem(DDArmorMaterials.LEAD, ArmorItem.Type.BOOTS, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_shovel",
+      "constant": "LEAD_SHOVEL",
+      "base": "ShovelItem",
+      "item": true,
+      "source": "register(\"lead_shovel\", new ShovelItem(DDTiers.LEAD, 1.5f, -3.0f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_pickaxe",
+      "constant": "LEAD_PICKAXE",
+      "base": "PickaxeItem",
+      "item": true,
+      "source": "register(\"lead_pickaxe\", new PickaxeItem(DDTiers.LEAD, 1, -2.8f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_axe",
+      "constant": "LEAD_AXE",
+      "base": "AxeItem",
+      "item": true,
+      "source": "register(\"lead_axe\", new AxeItem(DDTiers.LEAD, 6.0f, -3.1f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_hoe",
+      "constant": "LEAD_HOE",
+      "base": "HoeItem",
+      "item": true,
+      "source": "register(\"lead_hoe\", new HoeItem(DDTiers.LEAD, -2, -1.0f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lead_sword",
+      "constant": "LEAD_SWORD",
+      "base": "SwordItem",
+      "item": true,
+      "source": "register(\"lead_sword\", new SwordItem(DDTiers.LEAD, 3, -2.4f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_helmet",
+      "constant": "RADIOACTIVE_HELMET",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"radioactive_helmet\", new ArmorItem(DDArmorMaterials.RADIOACTIVE, ArmorItem.Type.HELMET, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_chestplate",
+      "constant": "RADIOACTIVE_CHESTPLATE",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"radioactive_chestplate\", new ArmorItem(DDArmorMaterials.RADIOACTIVE, ArmorItem.Type.CHESTPLATE, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_leggings",
+      "constant": "RADIOACTIVE_LEGGINGS",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"radioactive_leggings\", new ArmorItem(DDArmorMaterials.RADIOACTIVE, ArmorItem.Type.LEGGINGS, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_boots",
+      "constant": "RADIOACTIVE_BOOTS",
+      "base": "ArmorItem",
+      "item": true,
+      "source": "register(\"radioactive_boots\", new ArmorItem(DDArmorMaterials.RADIOACTIVE, ArmorItem.Type.BOOTS, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_shovel",
+      "constant": "RADIOACTIVE_SHOVEL",
+      "base": "ShovelItem",
+      "item": true,
+      "source": "register(\"radioactive_shovel\", new ShovelItem(DDTiers.RADIOACTIVE, 1.5f, -3.0f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_pickaxe",
+      "constant": "RADIOACTIVE_PICKAXE",
+      "base": "PickaxeItem",
+      "item": true,
+      "source": "register(\"radioactive_pickaxe\", new PickaxeItem(DDTiers.RADIOACTIVE, 1, -2.8f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_axe",
+      "constant": "RADIOACTIVE_AXE",
+      "base": "AxeItem",
+      "item": true,
+      "source": "register(\"radioactive_axe\", new AxeItem(DDTiers.RADIOACTIVE, 5.0f, -3.1f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_hoe",
+      "constant": "RADIOACTIVE_HOE",
+      "base": "HoeItem",
+      "item": true,
+      "source": "register(\"radioactive_hoe\", new HoeItem(DDTiers.RADIOACTIVE, -3, 0.0f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "radioactive_sword",
+      "constant": "RADIOACTIVE_SWORD",
+      "base": "SwordItem",
+      "item": true,
+      "source": "register(\"radioactive_sword\", new SwordItem(DDTiers.RADIOACTIVE, 3, -2.4f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "guardian_helmet",
+      "constant": "GUARDIAN_HELMET",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"guardian_helmet\", new WardenArmorItem(DDArmorMaterials.GUARDIAN, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC).fireResistant(), List.of(MobEffects.BLINDNESS, MobEffects.DARKNESS)))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_chestplate",
+      "constant": "GUARDIAN_CHESTPLATE",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"guardian_chestplate\", new WardenArmorItem(DDArmorMaterials.GUARDIAN, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_leggings",
+      "constant": "GUARDIAN_LEGGINGS",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"guardian_leggings\", new WardenArmorItem(DDArmorMaterials.GUARDIAN, ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_boots",
+      "constant": "GUARDIAN_BOOTS",
+      "base": "WardenArmorItem",
+      "item": true,
+      "source": "register(\"guardian_boots\", new WardenArmorItem(DDArmorMaterials.GUARDIAN, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_shovel",
+      "constant": "GUARDIAN_SHOVEL",
+      "base": "ShovelItem",
+      "item": true,
+      "source": "register(\"guardian_shovel\", new ShovelItem(DDTiers.GUARDIAN, 1.5f, -3.0f, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_pickaxe",
+      "constant": "GUARDIAN_PICKAXE",
+      "base": "PickaxeItem",
+      "item": true,
+      "source": "register(\"guardian_pickaxe\", new PickaxeItem(DDTiers.GUARDIAN, 1, -2.8f, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_axe",
+      "constant": "GUARDIAN_AXE",
+      "base": "AxeItem",
+      "item": true,
+      "source": "register(\"guardian_axe\", new AxeItem(DDTiers.GUARDIAN, 5.0f, -3.1f, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_hoe",
+      "constant": "GUARDIAN_HOE",
+      "base": "HoeItem",
+      "item": true,
+      "source": "register(\"guardian_hoe\", new HoeItem(DDTiers.GUARDIAN, -3, 0.0f, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "guardian_sword",
+      "constant": "GUARDIAN_SWORD",
+      "base": "SwordItem",
+      "item": true,
+      "source": "register(\"guardian_sword\", new SwordItem(DDTiers.GUARDIAN, 3, -2.4f, new Item.Properties().rarity(Rarity.EPIC).fireResistant()))",
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "sculk_transmitter",
+      "constant": "SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "white_sculk_transmitter",
+      "constant": "WHITE_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"white_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "orange_sculk_transmitter",
+      "constant": "ORANGE_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"orange_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "magenta_sculk_transmitter",
+      "constant": "MAGENTA_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"magenta_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "light_blue_sculk_transmitter",
+      "constant": "LIGHT_BLUE_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"light_blue_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "yellow_sculk_transmitter",
+      "constant": "YELLOW_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"yellow_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "lime_sculk_transmitter",
+      "constant": "LIME_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"lime_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "pink_sculk_transmitter",
+      "constant": "PINK_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"pink_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "gray_sculk_transmitter",
+      "constant": "GRAY_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"gray_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "light_gray_sculk_transmitter",
+      "constant": "LIGHT_GRAY_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"light_gray_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "cyan_sculk_transmitter",
+      "constant": "CYAN_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"cyan_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "purple_sculk_transmitter",
+      "constant": "PURPLE_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"purple_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "blue_sculk_transmitter",
+      "constant": "BLUE_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"blue_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "brown_sculk_transmitter",
+      "constant": "BROWN_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"brown_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "green_sculk_transmitter",
+      "constant": "GREEN_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"green_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "red_sculk_transmitter",
+      "constant": "RED_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"red_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "black_sculk_transmitter",
+      "constant": "BLACK_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"black_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "super_sculk_transmitter",
+      "constant": "SUPER_SCULK_TRANSMITTER",
+      "base": "SculkTransmitterItem",
+      "item": true,
+      "source": "register(\"super_sculk_transmitter\", new SculkTransmitterItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)))",
+      "stack": 1.0,
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sonorous_staff",
+      "constant": "SONOROUS_STAFF",
+      "base": "SonorousStaffItem",
+      "item": true,
+      "source": "register(\"sonorous_staff\", new SonorousStaffItem(new Item.Properties().durability(320).rarity(Rarity.RARE)))",
+      "durability": 320.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "angler_fish_spawn_egg",
+      "constant": "ANGLER_FISH_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"angler_fish_spawn_egg\", new SpawnEggItem(DDEntities.ANGLER_FISH, 0x074857, 0x74faf3, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_centipede_spawn_egg",
+      "constant": "SCULK_CENTIPEDE_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"sculk_centipede_spawn_egg\", new SpawnEggItem(DDEntities.SCULK_CENTIPEDE, 0x1a2340, 0xded697, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_leech_spawn_egg",
+      "constant": "SCULK_LEECH_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"sculk_leech_spawn_egg\", new SpawnEggItem(DDEntities.SCULK_LEECH, 0x152b38, 0x47e5ed, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_snapper_spawn_egg",
+      "constant": "SCULK_SNAPPER_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"sculk_snapper_spawn_egg\", new SpawnEggItem(DDEntities.SCULK_SNAPPER, 0xd1d6b6, 0x1d726f, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shattered_spawn_egg",
+      "constant": "SHATTERED_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"shattered_spawn_egg\", new SpawnEggItem(DDEntities.SHATTERED, 0x0e181d, 0x819699, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shriek_worm_spawn_egg",
+      "constant": "SHRIEK_WORM_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"shriek_worm_spawn_egg\", new SpawnEggItem(DDEntities.SHRIEK_WORM, 0xd1d6b6, 0x009295, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sludge_spawn_egg",
+      "constant": "SLUDGE_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"sludge_spawn_egg\", new SpawnEggItem(DDEntities.SLUDGE, 0x0f2824, 0x3ca195, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "stalker_spawn_egg",
+      "constant": "STALKER_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"stalker_spawn_egg\", new SpawnEggItem(DDEntities.STALKER, 0x172226, 0x6abdd9, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "potty_spawn_egg",
+      "constant": "POTTY_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"potty_spawn_egg\", new SpawnEggItem(DDEntities.POTTY, 0x3b2d29, 0x433733, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "pot_spawn_egg",
+      "constant": "POT_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"pot_spawn_egg\", new SpawnEggItem(DDEntities.POT, 0x3b2d29, 0x433733, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "potter_spawn_egg",
+      "constant": "POTTER_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"potter_spawn_egg\", new SpawnEggItem(DDEntities.POTTER, 0x3b2d29, 0x433733, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "acid_sprite_spawn_egg",
+      "constant": "ACID_SPRITE_SPAWN_EGG",
+      "base": "SpawnEggItem",
+      "item": true,
+      "source": "register(\"acid_sprite_spawn_egg\", new SpawnEggItem(DDEntities.ACID_SPRITE, 0x28d43d, 0x86ee93, new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "echo_sign",
+      "constant": "ECHO_SIGN",
+      "base": "SignItem",
+      "item": true,
+      "source": "register(\"echo_sign\", new SignItem(new Item.Properties().stacksTo(16), DDBlocks.ECHO_SIGN, DDBlocks.ECHO_WALL_SIGN))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "echo_hanging_sign",
+      "constant": "ECHO_HANGING_SIGN",
+      "base": "HangingSignItem",
+      "item": true,
+      "source": "register(\"echo_hanging_sign\", new HangingSignItem(DDBlocks.ECHO_HANGING_SIGN, DDBlocks.ECHO_WALL_HANGING_SIGN, new Item.Properties().stacksTo(16)))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bloom_sign",
+      "constant": "BLOOM_SIGN",
+      "base": "SignItem",
+      "item": true,
+      "source": "register(\"bloom_sign\", new SignItem(new Item.Properties().stacksTo(16), DDBlocks.BLOOM_SIGN, DDBlocks.BLOOM_WALL_SIGN))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bloom_hanging_sign",
+      "constant": "BLOOM_HANGING_SIGN",
+      "base": "HangingSignItem",
+      "item": true,
+      "source": "register(\"bloom_hanging_sign\", new HangingSignItem(DDBlocks.BLOOM_HANGING_SIGN, DDBlocks.BLOOM_WALL_HANGING_SIGN, new Item.Properties().stacksTo(16)))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_spruce_sign",
+      "constant": "SCULK_SPRUCE_SIGN",
+      "base": "SignItem",
+      "item": true,
+      "source": "register(\"sculk_spruce_sign\", new SignItem(new Item.Properties().stacksTo(16), DDBlocks.SCULK_SPRUCE_SIGN, DDBlocks.SCULK_SPRUCE_WALL_SIGN))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_spruce_hanging_sign",
+      "constant": "SCULK_SPRUCE_HANGING_SIGN",
+      "base": "HangingSignItem",
+      "item": true,
+      "source": "register(\"sculk_spruce_hanging_sign\", new HangingSignItem(DDBlocks.SCULK_SPRUCE_HANGING_SIGN, DDBlocks.SCULK_SPRUCE_WALL_HANGING_SIGN, new Item.Properties().stacksTo(16)))",
+      "stack": 16.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bloom_berries",
+      "constant": "BLOOM_BERRIES",
+      "base": "ItemNameBlockItem",
+      "item": true,
+      "source": "register(\"bloom_berries\", new ItemNameBlockItem(DDBlocks.GLOWING_VINES, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.1f).effect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), 0.8f).build())))",
+      "nutrition": 2.0,
+      "saturation": 0.1,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_tuber",
+      "constant": "SCULK_TUBER",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"sculk_tuber\", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.6f).build())))",
+      "nutrition": 4.0,
+      "saturation": 0.6,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_berry",
+      "constant": "SCULK_BERRY",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"sculk_berry\", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationMod(0.8f).build())))",
+      "nutrition": 8.0,
+      "saturation": 0.8,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_berry_sprout",
+      "constant": "SCULK_BERRY_SPROUT",
+      "base": "ItemNameBlockItem",
+      "item": true,
+      "source": "register(\"sculk_berry_sprout\", new ItemNameBlockItem(DDBlocks.SCULK_BERRY, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationMod(0.2f).build())))",
+      "nutrition": 2.0,
+      "saturation": 0.2,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_tissue_brick",
+      "constant": "SCULK_TISSUE_BRICK",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"sculk_tissue_brick\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shadow_crystal",
+      "constant": "SHADOW_CRYSTAL",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"shadow_crystal\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sunglasses",
+      "constant": "SUNGLASSES",
+      "base": "SunglassesItem",
+      "item": true,
+      "source": "register(\"sunglasses\", new SunglassesItem(new Item.Properties().stacksTo(1)))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "dainty_key",
+      "constant": "DAINTY_KEY",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"dainty_key\", new Item(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "keybrand",
+      "constant": "KEYBRAND",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"keybrand\", new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant().stacksTo(1)))",
+      "stack": 1.0,
+      "rarity": "EPIC",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": true
+    },
+    {
+      "id": "shattered_head",
+      "constant": "SHATTERED_HEAD",
+      "base": "StandingAndWallBlockItem",
+      "item": true,
+      "source": "register(\"shattered_head\", new StandingAndWallBlockItem(DDBlocks.SHATTERED_HEAD, DDBlocks.SHATTERED_WALL_HEAD, new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN))",
+      "rarity": "UNCOMMON",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_torch",
+      "constant": "SCULK_TORCH",
+      "base": "StandingAndWallBlockItem",
+      "item": true,
+      "source": "register(\"sculk_torch\", new StandingAndWallBlockItem(DDBlocks.SCULK_TORCH, DDBlocks.SCULK_WALL_TORCH, new Item.Properties(), Direction.DOWN))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "acid_bucket",
+      "constant": "ACID_BUCKET",
+      "base": "BucketItem",
+      "item": true,
+      "source": "register(\"acid_bucket\", new BucketItem(DDFluids.ACID, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)))",
+      "stack": 1.0,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "fizz",
+      "constant": "FIZZ",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"fizz\", new Item(new Item.Properties()))",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_drink",
+      "constant": "SCULK_DRINK",
+      "base": "SculkDrinkItem",
+      "item": true,
+      "source": "register(\"sculk_drink\", new SculkDrinkItem(new Item.Properties().craftRemainder(Items.BUCKET).food(new FoodProperties.Builder().nutrition(10).saturationMod(1.2f).build()).stacksTo(1)))",
+      "stack": 1.0,
+      "nutrition": 10.0,
+      "saturation": 1.2,
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shield_augment",
+      "constant": "SHIELD_AUGMENT",
+      "base": "Item",
+      "item": true,
+      "source": "register(\"shield_augment\", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)))",
+      "stack": 1.0,
+      "rarity": "RARE",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    }
+  ],
+  "entities": [
+    {
+      "id": "boat",
+      "constant": "BOAT",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"boat\", FabricEntityTypeBuilder.<DDBoat>create(MobCategory.MISC, DDBoat::new).dimensions(EntityDimensions.fixed(1.375f, 0.5625f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "chest_boat",
+      "constant": "CHEST_BOAT",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"chest_boat\", FabricEntityTypeBuilder.<DDChestBoat>create(MobCategory.MISC, DDChestBoat::new).dimensions(EntityDimensions.fixed(1.375f, 0.5625f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "icicle_shard",
+      "constant": "ICICLE_SHARD",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"icicle_shard\", FabricEntityTypeBuilder.<IcicleShard>create(MobCategory.MISC, IcicleShard::new).dimensions(EntityDimensions.fixed(0.3f, 0.3f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overcast_vessel_item",
+      "constant": "OVERCAST_VESSEL_ITEM",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overcast_vessel_item\", FabricEntityTypeBuilder.<OvercastVesselItem>create(MobCategory.MISC, OvercastVesselItem::new).dimensions(EntityDimensions.fixed(0.25f, 0.25f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overseer_crystal",
+      "constant": "OVERSEER_CRYSTAL",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overseer_crystal\", FabricEntityTypeBuilder.<OverseerCrystal>create(MobCategory.MISC, OverseerCrystal::new).dimensions(EntityDimensions.fixed(0.5f, 0.5f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overseer_laser",
+      "constant": "OVERSEER_LASER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overseer_laser\", FabricEntityTypeBuilder.<OverseerLaser>create(MobCategory.MISC, OverseerLaser::new).dimensions(EntityDimensions.fixed(0.0f, 0.0f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overseer_crystal_projectile",
+      "constant": "OVERSEER_CRYSTAL_PROJECTILE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overseer_crystal_projectile\", FabricEntityTypeBuilder.<OverseerCrystalProjectile>create(MobCategory.MISC, OverseerCrystalProjectile::new).dimensions(EntityDimensions.fixed(0.5f, 0.5f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "angler_fish",
+      "constant": "ANGLER_FISH",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"angler_fish\", FabricEntityTypeBuilder.create(MobCategory.WATER_CREATURE, AnglerFish::new).dimensions(EntityDimensions.fixed(0.7f, 0.4f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_centipede",
+      "constant": "SCULK_CENTIPEDE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"sculk_centipede\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, SculkCentipede::new).dimensions(EntityDimensions.fixed(1f, 0.2f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_leech",
+      "constant": "SCULK_LEECH",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"sculk_leech\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, SculkLeech::new).dimensions(EntityDimensions.fixed(0.42f, 0.2f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_snapper",
+      "constant": "SCULK_SNAPPER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"sculk_snapper\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, SculkSnapper::new).dimensions(EntityDimensions.fixed(0.65f, 0.65f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shattered",
+      "constant": "SHATTERED",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"shattered\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Shattered::new).dimensions(EntityDimensions.fixed(0.8f, 2.125f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "shriek_worm",
+      "constant": "SHRIEK_WORM",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"shriek_worm\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, ShriekWorm::new).dimensions(EntityDimensions.fixed(1.0f, 5.7f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sludge",
+      "constant": "SLUDGE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"sludge\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Sludge::new).dimensions(EntityDimensions.scalable(2.04f, 2.04f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "stalker",
+      "constant": "STALKER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"stalker\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Stalker::new).dimensions(EntityDimensions.fixed(1f, 4.4f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "blooming_golem",
+      "constant": "BLOOMING_GOLEM",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"blooming_golem\", FabricEntityTypeBuilder.<BloomingGolem>create(MobCategory.MONSTER, BloomingGolem::new).dimensions(EntityDimensions.fixed(3f, 3f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "potty",
+      "constant": "POTTY",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"potty\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, OvercastPot::new).dimensions(EntityDimensions.fixed(0.85f, 1.875f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "pot",
+      "constant": "POT",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"pot\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, OvercastPot::new).dimensions(EntityDimensions.fixed(0.85f, 1.2f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "potter",
+      "constant": "POTTER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"potter\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, OvercastPot::new).dimensions(EntityDimensions.fixed(1.3f, 1.2f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overcast_vessel",
+      "constant": "OVERCAST_VESSEL",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overcast_vessel\", FabricEntityTypeBuilder.<OvercastVessel>create(MobCategory.MONSTER, OvercastVessel::new).dimensions(EntityDimensions.fixed(3f, 3f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "acid_sprite",
+      "constant": "ACID_SPRITE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"acid_sprite\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, AcidSprite::new).dimensions(EntityDimensions.fixed(0.5f, 0.6f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "bubblox",
+      "constant": "BUBBLOX",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"bubblox\", FabricEntityTypeBuilder.<Bubblox>create(MobCategory.MONSTER, Bubblox::new).dimensions(EntityDimensions.fixed(1.0f, 1.0f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overseer",
+      "constant": "OVERSEER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overseer\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Overseer::new).dimensions(EntityDimensions.fixed(2.0f, 2.0f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "floater",
+      "constant": "FLOATER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"floater\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Floater::new).dimensions(EntityDimensions.fixed(0.625f, 0.625f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "overcaster",
+      "constant": "OVERCASTER",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"overcaster\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, Overcaster::new).dimensions(EntityDimensions.fixed(0.6f, 1.95f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    },
+    {
+      "id": "sculk_millipede",
+      "constant": "SCULK_MILLIPEDE",
+      "base": "FlowerPotBlock",
+      "item": true,
+      "source": "register(\"sculk_millipede\", FabricEntityTypeBuilder.create(MobCategory.MONSTER, SculkMillipede::new).dimensions(EntityDimensions.fixed(1.5f, 1.5f)).trackRangeChunks(10).build())",
+      "no_collision": false,
+      "transparent": false,
+      "fire_resistant": false
+    }
+  ]
+}

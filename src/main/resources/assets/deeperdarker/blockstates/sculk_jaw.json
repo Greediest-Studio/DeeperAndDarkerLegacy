@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "biting=false": {
+      "model": "deeperdarker:sculk_jaw"
+    },
+    "biting=true": {
+      "model": "deeperdarker:sculk_jaw_biting"
+    }
+  }
+}

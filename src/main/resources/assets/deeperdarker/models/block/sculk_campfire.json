@@ -1,0 +1,7 @@
+{
+  "parent": "farmers_future_delight:block/campfire_template",
+  "textures": {
+    "fire": "deeperdarker:block/sculk_campfire_fire",
+    "lit_log": "deeperdarker:block/sculk_campfire_log_lit"
+  }
+}

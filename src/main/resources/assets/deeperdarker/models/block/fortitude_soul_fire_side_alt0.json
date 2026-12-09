@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fire_side_alt",
+  "textures": {
+    "fire": "deeperdarker:block/fortitude_soul_fire_0",
+    "particle": "deeperdarker:block/fortitude_soul_fire_0"
+  }
+}
