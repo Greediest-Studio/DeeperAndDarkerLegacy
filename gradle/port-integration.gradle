@@ -21,9 +21,11 @@ if (providers.gradleProperty('portSmoke').isPresent()) {
         def legacy = providers.gradleProperty('legacyHeightMode').getOrElse('false').toBoolean()
         def noRaw = providers.gradleProperty('rawOreDisabled').isPresent()
         def classicCaves = providers.gradleProperty('classicCaves').isPresent()
-        def root = layout.buildDirectory.dir('integration/' + (legacy?'legacy':'modern') + (asl.isPresent()?'-asl':'') + (noRaw?'-no-raw':'') + (classicCaves?'-classic':'')).get().asFile
+        def customCompatibility = providers.gradleProperty('customSculkCompatibility').isPresent()
+        def root = layout.buildDirectory.dir('integration/' + (legacy?'legacy':'modern') + (asl.isPresent()?'-asl':'') + (noRaw?'-no-raw':'') + (classicCaves?'-classic':'') + (customCompatibility?'-custom':'')).get().asFile
         workingDir(new File(root,'run'))
         systemProperty 'dadl.test.output',new File(root,'report.json').absolutePath
+        systemProperty 'dadl.test.customCompatibility',customCompatibility
         def benchmark = providers.gradleProperty('worldgenBenchmark').isPresent()
         systemProperty 'dadl.test.benchmark',benchmark
         ['x','z','count','width'].each { key ->
@@ -36,7 +38,9 @@ if (providers.gradleProperty('portSmoke').isPresent()) {
             def fixture=new File(run,'dadl-fixture').toPath().toAbsolutePath().normalize()
             if(!fixture.startsWith(layout.buildDirectory.get().asFile.toPath().toAbsolutePath().normalize()))throw new GradleException('Fixture outside build directory')
             delete fixture.toFile()
-            new File(run,'config/sculk_core.cfg').text="world {\n B:legacyHeightMode=${legacy}\n B:largeUndergroundCaverns=${!classicCaves}\n}\n"
+            def coreConfig = new File(run,'config/sculk_core.cfg')
+            coreConfig.text="world {\n B:legacyHeightMode=${legacy}\n B:largeUndergroundCaverns=${!classicCaves}\n}\n"
+            if(customCompatibility) coreConfig.append('portal {\n S:activatorItems <\n default\n deeperdarker:otherside_fire_striker\n >\n}\ncompatibility {\n B:mergeWardenClawsAndSculkBone=true\n}\n')
             if(noRaw) new File(run,'config/farmers_future_delight.cfg').text='features {\n S:rawOreMode=DISABLED\n}\n'
             new File(run,'server.properties').text='server-ip=127.0.0.1\nserver-port=25591\nonline-mode=false\nview-distance=2\nlevel-type=FLAT\nlevel-name=dadl-fixture\ngenerate-structures=false\ngenerator-settings=3;minecraft:bedrock;1;\nmax-tick-time=180000\n'
             if(benchmark) new File(run,'server.properties').append('level-seed='+providers.gradleProperty('benchmarkSeed').getOrElse('8675309')+'\ngenerate-structures=true\nmax-tick-time=-1\n')

@@ -46,7 +46,8 @@ public final class ModernRegistry {
         throw new IllegalStateException("Unknown source block prototype minecraft:"+name);
     }
     public static ItemStack stack(String name,int count) {
-        ResourceLocation id=Content.id(name);
+        ResourceLocation id=Content.effectiveItemId(Content.id(name));
+        if(id.equals(Content.id("acid_bucket"))) return Acid.bucket(count);
         if(id.getNamespace().equals("deeperdarker")) {
             Item own=Content.ITEMS.get(id.getPath());return own==null?ItemStack.EMPTY:new ItemStack(own,count);
         }

@@ -16,7 +16,14 @@ public final class Acid extends BlockFluidClassic {
     public static final Fluid FLUID=createFluid();
     private static Fluid createFluid(){
         Fluid fluid=new Fluid("deeperdarker_acid",Content.id("block/acid_still"),Content.id("block/acid_flow")).setLuminosity(15).setDensity(1200).setViscosity(1600);
-        if(!FluidRegistry.registerFluid(fluid))return FluidRegistry.getFluid("deeperdarker_acid");return fluid;
+        if(!FluidRegistry.registerFluid(fluid)) fluid=FluidRegistry.getFluid(fluid.getName());
+        FluidRegistry.addBucketForFluid(fluid);
+        return fluid;
+    }
+    public static ItemStack bucket(int count) {
+        ItemStack stack=FluidUtil.getFilledBucket(new FluidStack(FLUID,Fluid.BUCKET_VOLUME));
+        stack.setCount(count);
+        return stack;
     }
     public Acid(){super(FLUID,Material.WATER);setQuantaPerBlock(4);setTickRate(10);setLightLevel(1);setLightOpacity(1);}
     /** Pulsar samples emission before the chunk is published to the world.

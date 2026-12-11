@@ -32,7 +32,6 @@ public final class LegacyItems {
         switch(base) {
             case "DDBoatItem":item=new BoatItem(name);break;
             case "SculkTransmitterItem":item=new SculkTransmitter();break;
-            case "BucketItem":item=new ItemBucket(Content.block("acid")).setContainerItem(Items.BUCKET);break;
             case "SonorousStaffItem":item=new SonorousStaff();break;
             case "PatienceSoulItem":case "FortitudeSoulItem":case "CorruptionSoulItem":case "PuritySoulItem":case "VirtueSoulItem":item=new SoulItem(Content.block(name+"_fire"));break;
             case "SwordItem":item=new ItemSword(material);break;

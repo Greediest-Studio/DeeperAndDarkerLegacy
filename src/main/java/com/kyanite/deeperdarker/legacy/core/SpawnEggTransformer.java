@@ -16,8 +16,8 @@ public final class SpawnEggTransformer implements IClassTransformer {
             String tag = Type.getArgumentTypes(method.desc)[0].getDescriptor();
             InsnList hook = new InsnList();
             hook.add(new VarInsnNode(Opcodes.ALOAD, 1));
-            hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "com/kyanite/deeperdarker/legacy/content/SpawnEgg",
-                    "migrate", "(" + tag + ")" + tag, false));
+            hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC, "com/kyanite/deeperdarker/legacy/content/Content",
+                    "migrateItem", "(" + tag + ")" + tag, false));
             hook.add(new VarInsnNode(Opcodes.ASTORE, 1));
             method.instructions.insert(hook);
             ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);

@@ -6,7 +6,9 @@ import net.minecraft.block.*;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.*;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.*;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -14,6 +16,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import sculk.core.world.CoreWorldData;
+import sculk.core.api.SculkMaterials;
+import com.kyanite.deeperdarker.legacy.world.TemplateData;
 
 @Mod.EventBusSubscriber(modid="deeperdarker")
 public final class Content {
@@ -21,8 +25,19 @@ public final class Content {
     public static final Map<String,Item> ITEMS=new LinkedHashMap<>();
     public static final Map<String,JsonObject> DEFINITIONS=new LinkedHashMap<>();
     public static final Map<String,SoundEvent> SOUNDS=new LinkedHashMap<>();
+    private static final ResourceLocation OLD_ACID_BUCKET=id("acid_bucket");
+    private static final ResourceLocation SCULK_BONE=id("sculk_bone");
+    private static final ResourceLocation RAW_LEAD=id("raw_lead");
+    private static final ResourceLocation RAW_LEAD_BLOCK=id("raw_lead_block");
+    private static final ResourceLocation LEAD_ORE=id("sculk_stone_lead_ore");
+    private static final ResourceLocation LEAD_BLOCK=id("lead_block");
     public static final CreativeTabs TAB=new CreativeTabs("deeperdarker") {
         @Override public ItemStack createIcon() { return new ItemStack(item("heart_of_the_deep")); }
+        @Override @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+        public void displayAllRelevantItems(NonNullList<ItemStack> stacks) {
+            super.displayAllRelevantItems(stacks);
+            stacks.add(Acid.bucket(1));
+        }
     };
     public static ResourceLocation id(String name) { return new ResourceLocation(name.contains(":")?name:"deeperdarker:"+name); }
     public static Block block(String name) {
@@ -30,9 +45,15 @@ public final class Content {
         return "deeperdarker".equals(id.getNamespace())&&own!=null?own:CoreWorldData.state(id.toString()).getBlock();
     }
     public static Item item(String name) {
-        ResourceLocation id=id(name);Item own=ITEMS.get(id.getPath());
+        ResourceLocation id=effectiveItemId(id(name));Item own=ITEMS.get(id.getPath());
         if("deeperdarker".equals(id.getNamespace())&&own!=null)return own;
         return ForgeRegistries.ITEMS.getValue(id);
+    }
+    static ResourceLocation effectiveItemId(ResourceLocation itemId) {
+        return SCULK_BONE.equals(itemId) && SculkMaterials.mergesWardenBone() ? SculkMaterials.WARDEN_CLAWS : itemId;
+    }
+    static boolean rawLeadDisabled(ResourceLocation id) {
+        return (RAW_LEAD.equals(id) || RAW_LEAD_BLOCK.equals(id)) && TemplateData.rawOreDisabled("lead");
     }
     @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> event) {
         for(JsonElement e:SourceData.CONTENT.getAsJsonArray("blocks")) {
@@ -40,6 +61,7 @@ public final class Content {
         }
         for(JsonObject d:DEFINITIONS.values()) {
             String name=d.get("id").getAsString();
+            if (rawLeadDisabled(id(name))) continue;
             Block base=prototype(d,new HashSet<>());
             Block b=LegacyBlocks.create(d,base);
             b.setRegistryName(id(name));b.setTranslationKey("deeperdarker."+name);b.setCreativeTab(TAB);
@@ -73,6 +95,8 @@ public final class Content {
         for(JsonElement e:SourceData.CONTENT.getAsJsonArray("items")) {
             JsonObject d=e.getAsJsonObject();
             String name=d.get("id").getAsString();
+            ResourceLocation itemId=id(name);
+            if (OLD_ACID_BUCKET.equals(itemId) || !effectiveItemId(itemId).equals(itemId) || rawLeadDisabled(itemId)) continue;
             if ("SpawnEggItem".equals(d.get("base").getAsString())) {
                 SpawnEgg.register(name.substring(0,name.length()-"_spawn_egg".length()),d);
             } else registerItem(event,name,LegacyItems.create(d));
@@ -90,8 +114,45 @@ public final class Content {
         event.getRegistry().register(item);ITEMS.put(name,item);
     }
     @SubscribeEvent public static void missingItems(RegistryEvent.MissingMappings<Item> event) {
-        for (RegistryEvent.MissingMappings.Mapping<Item> mapping : event.getMappings())
-            if (SpawnEgg.legacyTarget(mapping.key.toString()) != null) mapping.remap(net.minecraft.init.Items.SPAWN_EGG);
+        for (RegistryEvent.MissingMappings.Mapping<Item> mapping : event.getMappings()) {
+            if (SpawnEgg.legacyTarget(mapping.key.toString()) != null) mapping.remap(Items.SPAWN_EGG);
+            else if (OLD_ACID_BUCKET.equals(mapping.key)) mapping.remap(Acid.bucket(1).getItem());
+            else if (!effectiveItemId(mapping.key).equals(mapping.key)) mapping.remap(item(mapping.key.toString()));
+            else if (rawLeadDisabled(mapping.key)) mapping.remap(ITEMS.get(rawLeadReplacement(mapping.key).getPath()));
+        }
+    }
+    @SubscribeEvent public static void missingBlocks(RegistryEvent.MissingMappings<Block> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Block> mapping : event.getMappings()) {
+            if (RAW_LEAD_BLOCK.equals(mapping.key) && rawLeadDisabled(mapping.key)) mapping.remap(BLOCKS.get(LEAD_BLOCK.getPath()));
+        }
+    }
+    private static ResourceLocation rawLeadReplacement(ResourceLocation id) {
+        return RAW_LEAD.equals(id) ? LEAD_ORE : LEAD_BLOCK;
+    }
+    public static NBTTagCompound migrateItem(NBTTagCompound saved) {
+        String oldId=saved.getString("id");
+        ResourceLocation rawLeadId=RAW_LEAD.toString().equals(oldId) ? RAW_LEAD : RAW_LEAD_BLOCK.toString().equals(oldId) ? RAW_LEAD_BLOCK : null;
+        if (rawLeadId != null && rawLeadDisabled(rawLeadId)) {
+            NBTTagCompound result=saved.copy();
+            result.setString("id",rawLeadReplacement(rawLeadId).toString());
+            return result;
+        }
+        if (SCULK_BONE.toString().equals(oldId) && SculkMaterials.mergesWardenBone()) {
+            NBTTagCompound result=saved.copy();
+            result.setString("id",SculkMaterials.WARDEN_CLAWS.toString());
+            return result;
+        }
+        if (!OLD_ACID_BUCKET.toString().equals(oldId)) return SpawnEgg.migrate(saved);
+        ItemStack bucket=Acid.bucket(1);
+        if (bucket.isEmpty()) return saved;
+        NBTTagCompound result=saved.copy();
+        NBTTagCompound tag=result.getCompoundTag("tag");
+        tag.merge(bucket.getTagCompound());
+        result.setTag("tag",tag);
+        result.setString("id",bucket.getItem().getRegistryName().toString());
+        result.setShort("Damage",(short)0);
+        result.removeTag("ForgeCaps");
+        return result;
     }
     @SubscribeEvent public static void sounds(RegistryEvent.Register<SoundEvent> event) {
         try(java.io.InputStream in=Content.class.getResourceAsStream("/assets/deeperdarker/sounds.json")) {

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "deeperdarker:item/sculk_drink"
+    "layer0": "minecraft:items/bucket_empty",
+    "layer1": "deeperdarker:item/sculk_drink"
   }
 }

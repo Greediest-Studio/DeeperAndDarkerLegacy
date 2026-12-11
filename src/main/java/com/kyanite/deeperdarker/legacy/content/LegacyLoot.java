@@ -54,9 +54,11 @@ public final class LegacyLoot {
                 if(total<=0)continue;int pick=c.random.nextInt(total);
                 for(JsonObject chosen:entries){pick-=SourceData.integer(chosen,"weight",1);if(pick>=0)continue;
                     if(!SourceData.text(chosen,"type","").equals("minecraft:item"))break;
-                    ItemStack stack=ModernRegistry.stack(chosen.get("name").getAsString(),1);
+                    String itemId=chosen.get("name").getAsString();
+                    ItemStack stack=ModernRegistry.stack(itemId,1);
                     // A disabled modern raw-metal feature restores vanilla ore drops.
-                    boolean oreFallback=stack.isEmpty()&&c.state!=null&&chosen.get("name").getAsString().startsWith("minecraft:raw_");
+                    boolean oreFallback=stack.isEmpty()&&c.state!=null
+                            &&(itemId.startsWith("minecraft:raw_")||itemId.equals("deeperdarker:raw_lead"));
                     if(oreFallback)stack=new ItemStack(c.state.getBlock());
                     if(stack.isEmpty())break;
                     if(!oreFallback)stack=functions(chosen,stack,c);

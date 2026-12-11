@@ -25,7 +25,9 @@ public final class PortSmoke {
     @Mod.EventHandler public void started(FMLServerStartedEvent event)throws Exception {
         MinecraftServer server=FMLCommonHandler.instance().getMinecraftServerInstance();JsonObject report=new JsonObject();
         try {
-            check(Content.BLOCKS.size()==SourceData.CONTENT.getAsJsonArray("blocks").size(),"all source blocks registered");
+            boolean rawLeadEnabled=!com.kyanite.deeperdarker.legacy.world.TemplateData.rawOreDisabled("lead");
+            int expectedBlocks=SourceData.CONTENT.getAsJsonArray("blocks").size()-(rawLeadEnabled?0:1);
+            check(Content.BLOCKS.size()==expectedBlocks,"all enabled source blocks registered");
             check(OthersideBiomes.BIOMES.size()==8,"eight source cave biomes");
             for(net.minecraft.block.Block b:Content.BLOCKS.values())for(int meta=0;meta<16;meta++) {
                 IBlockState s=b.getStateFromMeta(meta);check(b.getStateFromMeta(b.getMetaFromState(s)).equals(s),"metadata roundtrip: "+b.getRegistryName());

@@ -10,6 +10,7 @@ import com.kyanite.deeperdarker.legacy.world.OthersideBiomes;
         acceptedMinecraftVersions="[1.12.2]",
         dependencies="required-after:forge@[14.23.5.2859,);required-after:farmers_future_delight@[1.7.2,);required-after:sculk_core@[1.0.0,);after:sculks_of_arda")
 public final class DeeperDarkerLegacy {
+    static { net.minecraftforge.fluids.FluidRegistry.enableUniversalBucket(); }
     public static final String MODID="deeperdarker";
     @Mod.Instance(MODID) public static DeeperDarkerLegacy INSTANCE;
     @SidedProxy(clientSide="com.kyanite.deeperdarker.legacy.client.ClientProxy",serverSide="com.kyanite.deeperdarker.legacy.CommonProxy")

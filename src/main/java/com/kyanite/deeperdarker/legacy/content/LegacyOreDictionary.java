@@ -39,12 +39,12 @@ final class LegacyOreDictionary {
         add("oreLead", "sculk_stone_lead_ore");
         add("ingotLead", "lead_ingot");
         add("blockLead", "lead_block");
-        add("rawLead", "raw_lead");
-        add("blockRawLead", "raw_lead_block");
+        if (!Content.rawLeadDisabled(Content.id("raw_lead"))) {
+            add("rawLead", "raw_lead");
+            add("blockRawLead", "raw_lead_block");
+        }
         add("ingotRadioactive", "radioactive_ingot");
         add("blockRadioactive", "radioactive_block");
-        add("ingotResonarium", "resonarium");
-        add("plateResonarium", "resonarium_plate");
         add("gemShadowCrystal", "shadow_crystal");
         add("blockShadowCrystal", "shadow_crystal_block");
     }

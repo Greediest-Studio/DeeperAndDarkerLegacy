@@ -24,6 +24,7 @@ public final class LegacyRecipes {
             String path=entry.getKey();if(!path.startsWith("deeperdarker/recipes/"))continue;
             JsonObject recipe=entry.getValue().getAsJsonObject();String type=recipe.get("type").getAsString();
             ResourceLocation id=Content.id(path.substring("deeperdarker/recipes/".length(),path.length()-5));
+            if(Content.rawLeadDisabled(id))continue;
             if(path.startsWith("deeperdarker/recipes/create/")||!type.startsWith("minecraft:")&&!type.startsWith("deeperdarker:")){DEFERRED.put(id,recipe);continue;}
             try {
                 if(type.startsWith("deeperdarker:crafting_special_")){

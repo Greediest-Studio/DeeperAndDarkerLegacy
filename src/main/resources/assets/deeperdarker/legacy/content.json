@@ -3309,7 +3309,7 @@
       "source": "register(\"sculk_campfire\", new CampfireBlock(false, 2, BlockBehaviour.Properties.copy(Blocks.SOUL_CAMPFIRE).lightLevel(Blocks.litBlockEmission(15))) {\n        @Override\n        public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {\n            return new DDCampfireBlockEntity(pos, state);\n        }\n\n        @Override\n        @Nullable\n        public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> blockEntityType) {\n            if (level.isClientSide()) {\n                if (blockState.getValue(LIT)) {\n                    return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::particleTick);\n                }\n            } else {\n                if (blockState.getValue(LIT)) {\n                    return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::cookTick);\n                }\n                return createTickerHelper(blockEntityType, DDBlockEntities.CAMPFIRE, DDCampfireBlockEntity::cooldownTick);\n            }\n            return null;\n        }\n    })",
       "copy": "soul_campfire",
       "no_collision": false,
-      "transparent": false,
+      "transparent": true,
       "fire_resistant": false,
       "properties": {
         "facing": [

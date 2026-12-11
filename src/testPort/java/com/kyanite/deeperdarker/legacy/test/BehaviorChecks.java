@@ -12,10 +12,13 @@ import net.minecraft.inventory.*;
 import net.minecraft.item.*;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import sculk.core.SculkCore;
 import sculk.core.api.SculkPortalActivators;
@@ -78,6 +81,7 @@ final class BehaviorChecks {
         com.google.gson.JsonObject stoneLoot=SourceData.DATA.getAsJsonObject("deeperdarker/loot_tables/blocks/sculk_stone.json");
         check.accept(LegacyLoot.evaluate(stoneLoot,mined).get(0).getItem()==Content.item("cobbled_sculk_stone"),"stone drops cobbled variant");
         mined.silk=true;check.accept(LegacyLoot.evaluate(stoneLoot,mined).get(0).getItem()==Content.item("sculk_stone"),"silk touch retains stone");
+        checkRawLead(check);
         net.minecraft.world.storage.loot.LootContext entityLoot=new net.minecraft.world.storage.loot.LootContext.Builder(world).withLootedEntity(new Shattered(world)).build();
         check.accept(!world.getLootTableManager().getLootTableFromLocation(Content.id("entities/shattered")).generateLootForPools(new java.util.Random(1),entityLoot).isEmpty(),"entity loot connected to Minecraft manager");
         ItemStack iron=new ItemStack(Items.IRON_SWORD);iron.setStackDisplayName("Preserved");iron.setItemDamage(17);
@@ -91,6 +95,28 @@ final class BehaviorChecks {
         ItemStack smooth=craft("smooth_crystallized_amber",amber,ItemStack.EMPTY);
         check.accept(smooth.getTagCompound().equals(amber.getTagCompound()),"smoothing retains amber contents");
         check.accept(!ModernRegistry.stack("minecraft:chain",1).isEmpty()&&!ModernRegistry.stack("minecraft:scute",1).isEmpty(),"legacy ingredient aliases");
+        NBTTagCompound oldBucket = new NBTTagCompound();
+        oldBucket.setString("id", "deeperdarker:acid_bucket");
+        oldBucket.setByte("Count", (byte) 1);
+        ItemStack migratedBucket = new ItemStack(oldBucket);
+        check.accept(!ForgeRegistries.ITEMS.containsKey(Content.id("acid_bucket"))
+                && migratedBucket.getItem() == Acid.bucket(1).getItem()
+                && FluidUtil.getFluidContained(migratedBucket) != null
+                && FluidUtil.getFluidContained(migratedBucket).getFluid() == Acid.FLUID,
+                "old acid bucket loads with acid in the universal bucket");
+        boolean customCompatibility = Boolean.getBoolean("dadl.test.customCompatibility");
+        boolean aslLoaded = Loader.isModLoaded("sculks_of_arda");
+        boolean mergeExpected = customCompatibility && aslLoaded;
+        check.accept(ForgeRegistries.ITEMS.containsKey(Content.id("sculk_bone")) != mergeExpected,
+                "Sculk Bone is registered only when unmerged");
+        NBTTagCompound oldBone = new NBTTagCompound();
+        oldBone.setString("id", "deeperdarker:sculk_bone");
+        oldBone.setByte("Count", (byte) 3);
+        ItemStack restoredBone = new ItemStack(oldBone);
+        ResourceLocation expectedBone = mergeExpected ? new ResourceLocation("sculks_of_arda:warden_claws") : Content.id("sculk_bone");
+        check.accept(restoredBone.getCount() == 3 && expectedBone.equals(restoredBone.getItem().getRegistryName())
+                && restoredBone.getItem() == ModernRegistry.stack("deeperdarker:sculk_bone", 1).getItem(),
+                "saved Sculk Bone and recipe references resolve to the configured item");
         long portalTypes=ForgeRegistries.BLOCKS.getValuesCollection().stream().filter(b->b instanceof SculkPortalBlock).count();
         check.accept(portalTypes==1,"one shared portal block across addons");
         BlockPos bottom=new BlockPos(8,SculkHeight.minY()+16,8);Block frame=CoreWorldData.state("minecraft:reinforced_deepslate").getBlock();
@@ -101,14 +127,18 @@ final class BehaviorChecks {
         ItemStack striker=new ItemStack(Content.item("otherside_fire_striker"));
         check.accept(!SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==0,"active portal is not charged again");
         for(int x=0;x<2;x++)for(int y=0;y<3;y++)world.setBlockState(bottom.add(x,y,0),net.minecraft.init.Blocks.AIR.getDefaultState(),2);
-        check.accept(SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==1,"second item activates same portal with durability cost");
-        check.accept(world.getBlockState(bottom).getBlock()==SculkCore.PORTAL,"canonical portal identity");
-        player.capabilities.isCreativeMode=true;
-        for(int x=0;x<2;x++)for(int y=0;y<3;y++)world.setBlockState(bottom.add(x,y,0),net.minecraft.init.Blocks.AIR.getDefaultState(),2);
-        check.accept(SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==1,"creative activation is free");
-        player.capabilities.isCreativeMode=false;
-        check.accept(!SculkPortalActivators.activate(world,bottom.add(8,0,8),player,striker)&&striker.getItemDamage()==1,"invalid frame never consumes item");
-        if(net.minecraftforge.fml.common.Loader.isModLoaded("sculks_of_arda")) {
+        if (customCompatibility) {
+            check.accept(SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==1,"explicitly listed striker opens the portal at its registered cost");
+            check.accept(world.getBlockState(bottom).getBlock()==SculkCore.PORTAL,"canonical portal identity");
+            player.capabilities.isCreativeMode=true;
+            for(int x=0;x<2;x++)for(int y=0;y<3;y++)world.setBlockState(bottom.add(x,y,0),net.minecraft.init.Blocks.AIR.getDefaultState(),2);
+            check.accept(SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==1,"creative activation is free");
+            player.capabilities.isCreativeMode=false;
+            check.accept(!SculkPortalActivators.activate(world,bottom.add(8,0,8),player,striker)&&striker.getItemDamage()==1,"invalid frame never consumes item");
+        } else {
+            check.accept(!SculkPortalActivators.activate(world,bottom,player,striker)&&striker.getItemDamage()==0,"striker is excluded from the default list");
+        }
+        if(aslLoaded) {
             for(int x=0;x<2;x++)for(int y=0;y<3;y++)world.setBlockState(bottom.add(x,y,0),net.minecraft.init.Blocks.AIR.getDefaultState(),2);
             ItemStack aslActivator=new ItemStack(ForgeRegistries.ITEMS.getValue(new net.minecraft.util.ResourceLocation("sculks_of_arda:sculk_world")));
             check.accept(SculkPortalActivators.activate(world,bottom,player,aslActivator)&&aslActivator.getItemDamage()==1,"ASL activator shares portal and applies its own cost");
@@ -116,6 +146,33 @@ final class BehaviorChecks {
         }
         // Do not leave fixture portal data influencing the next mode's checks.
         for(int x=-1;x<=2;x++)for(int y=-1;y<=3;y++)world.setBlockState(bottom.add(x,y,0),net.minecraft.init.Blocks.AIR.getDefaultState(),2);
+    }
+    private static void checkRawLead(BiConsumer<Boolean,String> check) {
+        boolean enabled=!com.kyanite.deeperdarker.legacy.world.TemplateData.rawOreDisabled("lead");
+        check.accept(ForgeRegistries.BLOCKS.containsKey(Content.id("raw_lead_block"))==enabled,"raw lead block follows FFD");
+        String[] names={"raw_lead","raw_lead_block"};
+        String[] replacements={"sculk_stone_lead_ore","lead_block"};
+        for(int i=0;i<names.length;i++) {
+            ResourceLocation id=Content.id(names[i]);
+            check.accept(ForgeRegistries.ITEMS.containsKey(id)==enabled,"item registration follows FFD: "+id);
+            check.accept(ForgeRegistries.RECIPES.containsKey(id)==enabled,"crafting recipe follows FFD: "+id);
+            NBTTagCompound saved=new NBTTagCompound();
+            saved.setString("id",id.toString());
+            saved.setByte("Count",(byte)3);
+            ItemStack restored=new ItemStack(saved);
+            check.accept(restored.getItem()==Content.item(enabled?names[i]:replacements[i])&&restored.getCount()==3,
+                    "saved raw lead loads under current configuration: "+id);
+        }
+        LegacyLoot.Context minedLead=new LegacyLoot.Context(new java.util.Random(1));
+        minedLead.state=Content.block("sculk_stone_lead_ore").getDefaultState();
+        minedLead.fortune=20;
+        com.google.gson.JsonObject loot=SourceData.DATA.getAsJsonObject("deeperdarker/loot_tables/blocks/sculk_stone_lead_ore.json");
+        java.util.List<ItemStack> drops=LegacyLoot.evaluate(loot,minedLead);
+        check.accept(drops.size()==1&&drops.get(0).getItem()==Content.item(enabled?"raw_lead":"sculk_stone_lead_ore")
+                &&(enabled||drops.get(0).getCount()==1),"lead ore drops the configured item without duplicating ore blocks");
+        ItemStack ore=new ItemStack(Content.item("sculk_stone_lead_ore"));
+        check.accept(net.minecraft.item.crafting.FurnaceRecipes.instance().getSmeltingResult(ore).getItem()==Content.item("lead_ingot"),
+                "lead ore still smelts into lead ingots");
     }
     private static void checkStatue(WorldServer world,FakePlayer player,BiConsumer<Boolean,String> check){
         MazeBlocks.Statue statue=(MazeBlocks.Statue)Content.block("return_statue");
