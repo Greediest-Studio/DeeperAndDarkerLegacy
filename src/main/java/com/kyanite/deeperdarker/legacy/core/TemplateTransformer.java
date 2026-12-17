@@ -23,7 +23,8 @@ public final class TemplateTransformer implements IClassTransformer {
                 wrapper.instructions.add(original);wrapper.instructions.add(new FrameNode(Opcodes.F_SAME1,0,null,1,new Object[]{"net/minecraft/block/state/IBlockState"}));wrapper.instructions.add(new InsnNode(Opcodes.POP));wrapper.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));
                 wrapper.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,node.name,"dadl$originalParseFinalState",method.desc,false));wrapper.instructions.add(new InsnNode(Opcodes.ARETURN));parseWrapper=wrapper;patched++;
             }
-            if(!method.name.equals("readTemplate")||args.length!=3||!args[1].getDescriptor().equals("Ljava/io/File;"))continue;
+            if(!(method.name.equals("readTemplate")||method.name.equals("loadTemplate"))
+                    ||args.length!=3||!args[1].getDescriptor().equals("Ljava/io/File;"))continue;
             for(AbstractInsnNode i:method.instructions.toArray())if(i instanceof MethodInsnNode){
                 MethodInsnNode call=(MethodInsnNode)i;Type[] parameters=Type.getArgumentTypes(call.desc);Type result=Type.getReturnType(call.desc);
                 if(call.getOpcode()==Opcodes.INVOKESTATIC&&parameters.length==2&&parameters[0].getDescriptor().equals("Ljava/io/DataInput;")&&result.getSort()==Type.OBJECT){

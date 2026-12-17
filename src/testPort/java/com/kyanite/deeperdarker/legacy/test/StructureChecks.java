@@ -7,6 +7,7 @@ import java.util.function.BiConsumer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.gen.structure.template.TemplateManager;
 import sculk.core.world.SculkHeight;
 import sculk.core.world.SculkTerrainBuffer;
 import com.kyanite.deeperdarker.legacy.world.BufferedStructure;
@@ -26,11 +27,11 @@ final class StructureChecks {
             check.accept(ModernRegistry.stack("minecraft:raw_iron",1).getItem()==net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.IRON_ORE),"disabled raw iron item fallback");
             check.accept(ModernRegistry.stack("minecraft:raw_gold",1).getItem()==net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.GOLD_ORE),"disabled raw gold item fallback");
         }
-        java.lang.reflect.Method read=FFDJigsawPlacement.class.getDeclaredMethod("readTemplate",WorldServer.class,ResourceLocation.class);read.setAccessible(true);
+        java.lang.reflect.Method read=FFDJigsawPlacement.class.getDeclaredMethod("readTemplate",TemplateManager.class,ResourceLocation.class);read.setAccessible(true);
         java.util.List<String> errors=new ArrayList<>();
         try(java.io.InputStream stream=StructureChecks.class.getResourceAsStream("/assets/deeperdarker/legacy/structures.json")){
             for(JsonElement name:new JsonParser().parse(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray()){
-                try{check.accept(read.invoke(null,world,Content.id(name.getAsString()))!=null,"template "+name);}
+                try{check.accept(read.invoke(null,world.getSaveHandler().getStructureTemplateManager(),Content.id(name.getAsString()))!=null,"template "+name);}
                 catch(java.lang.reflect.InvocationTargetException failure){errors.add(failure.getCause().toString());}
             }
         }
